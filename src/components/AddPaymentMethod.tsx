@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import "../css/components/AddPaymentMethod.css";
 
 export type PaymentMethodDraft = {
-    brand: "VISA" | "MoMo";
+    brand: "VISA" | "BANK";
     name: string;
     detail: string;
     expires?: string;
     address?: string;
     zipCode?: string;
+    bankName?: string;
     citizenId?: string;
 };
 
@@ -17,8 +18,9 @@ type AddPaymentMethodProps = {
 };
 
 export default function AddPaymentMethod({ onClose, onAdd }: AddPaymentMethodProps) {
-    const [type, setType] = useState<"VISA" | "MoMo">("VISA");
+    const [type, setType] = useState<"VISA" | "BANK">("VISA");
     const [cardNumber, setCardNumber] = useState("");
+    const [bankName, setBankName] = useState("");
     const [citizenId, setCitizenId] = useState("");
     const [holderName, setHolderName] = useState("");
     const [expires, setExpires] = useState("");
@@ -56,16 +58,22 @@ export default function AddPaymentMethod({ onClose, onAdd }: AddPaymentMethodPro
             return;
         }
 
-        if (type === "MoMo" && (digits.length < 9 || !/^(?:\d{9}|\d{12})$/.test(citizenId))) {
-            setError("Vui lòng nhập số điện thoại ví MoMo và số CCCD hợp lệ.");
+        if (type === "BANK" && (
+            digits.length < 6
+            || !bankName.trim()
+            || !holderName.trim()
+            || !/^(?:\d{9}|\d{12})$/.test(citizenId)
+        )) {
+            setError("Vui lòng nhập tên ngân hàng, tên chủ tài khoản, số tài khoản và số CCCD hợp lệ.");
             return;
         }
 
-        if (type === "MoMo") {
+        if (type === "BANK") {
             onAdd({
-                brand: "MoMo",
-                name: "Ví MoMo",
-                detail: digits ? `${digits.slice(0, 4)} ••• ••${digits.slice(-2)}` : "Ví MoMo",
+                brand: "BANK",
+                name: holderName.trim(),
+                detail: `${digits.slice(0, 4)} •••• ${digits.slice(-4).padStart(4, "0")} — ${bankName.trim()}`,
+                bankName: bankName.trim(),
                 citizenId
             });
             return;
@@ -110,10 +118,10 @@ export default function AddPaymentMethod({ onClose, onAdd }: AddPaymentMethodPro
                     <select
                         id="payment-brand"
                         value={type}
-                        onChange={event => setType(event.target.value as "VISA" | "MoMo")}
+                        onChange={event => setType(event.target.value as "VISA" | "BANK")}
                     >
                         <option value="VISA">Thẻ tín dụng hoặc thẻ ghi nợ</option>
-                        <option value="MoMo">Ví MoMo</option>
+                        <option value="BANK">Tài khoản ngân hàng</option>
                     </select>
 
                     {type === "VISA" ? (
@@ -175,13 +183,29 @@ export default function AddPaymentMethod({ onClose, onAdd }: AddPaymentMethodPro
                         </>
                     ) : (
                         <>
-                            <label htmlFor="payment-phone">Số điện thoại ví MoMo</label>
+                            <label htmlFor="payment-bank-name">Tên ngân hàng</label>
                             <input
-                                id="payment-phone"
+                                id="payment-bank-name"
+                                value={bankName}
+                                onChange={event => setBankName(event.target.value)}
+                                placeholder="Ngân hàng Vietcombank"
+                                required
+                            />
+                            <label htmlFor="payment-account-holder">Tên chủ tài khoản</label>
+                            <input
+                                id="payment-account-holder"
+                                value={holderName}
+                                onChange={event => setHolderName(event.target.value)}
+                                placeholder="NGUYEN VAN A"
+                                required
+                            />
+                            <label htmlFor="payment-account-number">Số tài khoản</label>
+                            <input
+                                id="payment-account-number"
                                 value={cardNumber}
                                 onChange={event => setCardNumber(event.target.value)}
-                                placeholder="0902 123 456"
-                                inputMode="tel"
+                                placeholder="123456789"
+                                inputMode="numeric"
                                 required
                             />
                             <label htmlFor="payment-citizen-id">Số CCCD</label>
