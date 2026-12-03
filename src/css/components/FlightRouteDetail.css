@@ -1,0 +1,104 @@
+/* =================================================================== */
+/* ======================== flight-detail-box ======================== */
+/* =================================================================== */
+.flight-route-detail .split-box .segment-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px;
+    gap: 20px;
+    align-items: center;
+}
+
+.flight-route-detail .split-box .flight-detail-box {
+    color: var(--color-dark);
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-item,
+.flight-route-detail .split-box .flight-detail-box .layover-item {
+    gap: 10px;
+}
+
+.flight-route-detail .split-box .flight-detail-box .layover-item {
+    height: 50px;
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-marker {
+    width: 14px;
+    gap: 5px;
+    align-items: center;
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-marker .route-dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--color-gray);
+    border-radius: 50%;
+    background: none;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-marker .route-line {
+    width: 1px;
+    flex: 1;
+    min-height: 24px;
+    background: var(--color-dark);
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 20px;
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-content .time {
+    margin-top: 5px;
+    font-size: var(--font-size-s);
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-content .code-airport {
+    font-size: var(--font-size-s);
+    font-weight: bold;
+}
+
+.flight-route-detail .split-box .flight-detail-box .route-dashed-line {
+    width: 2px;
+    height: 100%;
+    min-height: 45px;
+    background: repeating-linear-gradient(to bottom, var(--color-gray) 0, var(--color-gray) 2px, transparent 4px, transparent 8px);
+}
+
+.flight-route-detail .split-box .flight-detail-box .layover-item .route-content {
+    justify-content: center;
+    padding-bottom: 16px;
+}
+
+.flight-route-detail .split-box .flight-detail-box .layover-item .route-content span {
+    color: var(--color-gray);
+    font-size: var(--font-size-s);
+}
+
+/* =================================================================== */
+/* =========================== airline-box =========================== */
+/* =================================================================== */
+.airline-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    border-left: 1px solid #e5e5e5;
+    min-width: 0;
+}
+
+.airline-box img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.airline-box span {
+    font-size: 13px;
+}

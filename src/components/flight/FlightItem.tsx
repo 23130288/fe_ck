@@ -1,52 +1,113 @@
+import {useState} from "react";
+import {useNavigate} from "react-router";
+
 import "../../css/components/FlightItem.css";
 
-import type {Flight} from "../../store/slice/ProductSlice.ts";
 import FlightRoute from "./FlightRoute.tsx";
+import FlightRouteDetail from "./FlightRouteDetail.tsx";
+
+import type {Flight} from "../../store/slice/ProductSlice.ts";
+import type FareOption from "../../type/FareOption.tsx";
 
 interface FlightItemProps {
     flight: Flight;
 }
 
 export default function FlightItem({flight}: FlightItemProps) {
+    const navigate = useNavigate();
+    const [showFares, setShowFares] = useState(false);
+    const [selectedFare, setSelectedFare] = useState<FareOption | null>(null);
+
+    const firstFare = flight.fare_options?.[0];
     return (
         <div className="flight-item">
             <div className="split-box grid">
                 <div className="list-item-info-box flex vertical">
-                    <FlightRoute departure={flight.departure}
-                                 arrival={flight.arrival}
-                                 duration={flight.duration}
-                                 stops={flight.stops}
-                                 flight={flight}/>
+                    <FlightRoute departure={flight.departure} arrival={flight.arrival}
+                                 flight={flight} duration={flight.duration} stops={flight.stops}/>
                     {flight.trip_type === "round_trip" && (
-                        <FlightRoute departure={flight.return_departure!}
-                                     arrival={flight.return_arrival!}
-                                     duration={flight.return_duration!}
-                                     stops={flight.return_stops!}
-                                     flight={flight}/>
+                        <FlightRoute departure={flight.return_departure!} arrival={flight.return_arrival!}
+                                     flight={flight} duration={flight.return_duration!}
+                                     stops={flight.return_stops ?? 0}/>
                     )}
                     <div className="airline-name"><span>{flight.airline}</span></div>
                 </div>
                 <div className="pricing-box grid">
-                    <div className="more-info-box grid">
-                        <div className="left-box flex vertical">
-                            <span>Delta main</span>
-                            <div className="list-packages flex horizontal">
-                                <i className="fa-solid fa-suitcase"></i>
-                                <i className="fa-solid fa-suitcase-rolling"></i>
+                    {firstFare && (
+                        <div className="more-info-box grid">
+                            <div className="left-box flex vertical">
+                                <span>{firstFare.name}</span>
+                                <div className="list-packages flex horizontal">
+                                    {firstFare.baggage.carry_on !== "Not included" && (
+                                        <i className="fa-solid fa-suitcase"></i>)}
+                                    {firstFare.baggage.checked !== "Not included" && (
+                                        <i className="fa-solid fa-suitcase-rolling"></i>)}
+                                    {firstFare.refundable && (<i className="fa-solid fa-hand-holding-dollar"></i>)}
+                                    {firstFare.changeable && (<i className="fa-solid fa-rotate"></i>)}
+                                </div>
+                            </div>
+                            <div className="right-box">
+                                <span>{firstFare.price.toLocaleString("vi-VN")} VNĐ</span>
                             </div>
                         </div>
-                        <div className="right-box">
-                            <span>{flight.price.toLocaleString("vi-VN")} VNĐ</span>
-                        </div>
-                    </div>
+                    )}
                     <div className="button-box grid">
-                        <button className="fare-options-button">Lựa chọn giá vé <i
-                            className="fa-solid fa-angle-down"></i>
+                        <button className="fare-options-button" onClick={() => setShowFares(!showFares)}>
+                            Chọn giá vé <i className={`fa-solid ${showFares ? "fa-angle-up" : "fa-angle-down"}`}></i>
                         </button>
-                        <button className="view-detail-button">Chi tiết</button>
+                        <button className="view-detail-button" onClick={() => setSelectedFare(firstFare)}>Chi tiết
+                        </button>
                     </div>
                 </div>
             </div>
+            {showFares && (<div className="fares-box grid">
+                {flight.fare_options?.slice(1).map((fare) => (
+                    <div className="fare flex vertical" key={fare.fare_id}>
+                        <h1>{fare.name}</h1>
+                        <div className="fare-util-box flex horizontal">
+                            {fare.baggage.carry_on != "Not included" && (
+                                <span><i className="fa-solid fa-suitcase"></i></span>)}
+                            {fare.baggage.checked != "Not included" && (
+                                <span><i className="fa-solid fa-suitcase-rolling"></i></span>)}
+                            {fare.refundable && (<i className="fa-solid fa-hand-holding-dollar"></i>)}
+                            {fare.changeable && (<i className="fa-solid fa-rotate"></i>)}
+                        </div>
+                        <span className="fare-price">{fare.price.toLocaleString("vi-VN")} VNĐ</span>
+                        <button className="fare-detail-button" onClick={() => setSelectedFare(fare)}>Chi tiết</button>
+                    </div>
+                ))}
+            </div>)}
+            {selectedFare && (
+                <div className="fare-popup-overlay flex" onClick={() => setSelectedFare(null)}>
+                    <div className="fare-popup" onClick={(e) => e.stopPropagation()}>
+                        <div className="upper-popup flex horizontal space-between">
+                            <h1>Chuyến bay của bạn đến {flight.arrival.city}</h1>
+                            <button className="popup-close" onClick={() => setSelectedFare(null)}>
+                                <i className="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <FlightRouteDetail departure={flight.departure}
+                                           arrival={flight.arrival}
+                                           fare={selectedFare}
+                                           flight={flight}/>
+                        {flight.trip_type === "round_trip" && (
+                            <FlightRouteDetail departure={flight.return_departure!}
+                                               arrival={flight.return_arrival!}
+                                               fare={selectedFare}
+                                               flight={flight}/>
+                        )}
+                        <div className="finalize-box flex horizontal space-between">
+                            <span>{selectedFare.price.toLocaleString("vi-VN")} VNĐ</span>
+                            <button className="popup-confirm" onClick={() => {
+                                navigate("/", {
+                                    state: {flight, selectedFare},
+                                });
+                            }}>Tiếp tục
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

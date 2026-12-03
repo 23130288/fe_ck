@@ -39,6 +39,9 @@ interface TourDetailProps {
 export default function TourDetail({product}: TourDetailProps) {
     const navigate = useNavigate();
 
+    const [departureDate, setDepartureDate] = useState("");
+    const [returnDate, setReturnDate] = useState("");
+
     const [openDay, setOpenDay] = useState<number | null>(null);
     const [selectedDate, setSelectedDate] = useState("");
     const [passengers, setPassengers] = useState({adults: 1, teens: 0, kids: 0});
@@ -158,7 +161,14 @@ export default function TourDetail({product}: TourDetailProps) {
         <section className="section-date-pick flex vertical">
             <h1>Lịch khởi hành</h1>
             <div className="search-filters-box flex horizontal space-between">
-                <DatePicker type="range" label="Thời gian" placeholder="Chọn ngày đi - về"/>
+                <DatePicker type="range" label="Thời gian" placeholder="Chọn ngày đi - về"
+                            onChange={(date, dates) => {
+                                setDepartureDate(dates[0]?.toLocaleDateString("vi-VN") ?? "");
+                                setReturnDate(dates[1]?.toLocaleDateString("vi-VN") ?? "");
+                                console.log(date);
+                                console.log(departureDate);
+                                console.log(returnDate);
+                            }}/>
                 <PassangerNumber/>
                 <button className="search-button">Tìm kiếm</button>
             </div>

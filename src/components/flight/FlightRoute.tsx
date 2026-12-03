@@ -1,14 +1,16 @@
+import "../../css/components/FlightRoute.css";
+
 import type {Flight} from "../../store/slice/ProductSlice.ts";
 
-interface FlightRouteProps {
+export interface FlightRouteProps {
     departure: Flight["departure"];
     arrival: Flight["arrival"];
+    flight: Flight;
     duration: string;
     stops: number;
-    flight: Flight;
 }
 
-export default function FlightRoute({departure, arrival, duration, stops, flight}: FlightRouteProps) {
+export default function FlightRoute({departure, arrival, flight, duration, stops}: FlightRouteProps) {
     return (
         <div className="item-info-box">
             <div className="grid">

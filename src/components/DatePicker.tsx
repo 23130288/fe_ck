@@ -8,7 +8,7 @@ interface DatePicker {
     type: "range" | "single";
     label: string;
     placeholder: string;
-    onChange: (date: string) => void;
+    onChange: (date: string, dates: Date[]) => void;
 }
 
 export default function DatePicker({type, label, placeholder, onChange}: DatePicker) {
@@ -21,11 +21,11 @@ export default function DatePicker({type, label, placeholder, onChange}: DatePic
             minDate: "today",
             locale: {rangeSeparator: " – "},
             onChange: (selectedDates, dateStr) => {
-                onChange(dateStr);
+                onChange(dateStr, selectedDates);
             }
         });
         return () => fp.destroy();
-    }, [type]);
+    }, [type, onChange]);
 
     return (<>
         <div className="search-field">

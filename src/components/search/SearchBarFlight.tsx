@@ -1,3 +1,5 @@
+import {useState} from "react";
+
 import "../../css/components/search/SearchBar.css"
 
 import PassangerNumber from "../PassangerNumber.tsx";
@@ -9,6 +11,8 @@ interface SearchBarFlightProps {
 }
 
 export default function SearchBarFlight({tripType, setTripType}: SearchBarFlightProps) {
+    const [departureDate, setDepartureDate] = useState<Date | null>(null);
+    const [returnDate, setReturnDate] = useState<Date | null>(null);
     return (<>
         <div className="search-box">
             <div className="mode-box">
@@ -40,7 +44,19 @@ export default function SearchBarFlight({tripType, setTripType}: SearchBarFlight
                 </div>
                 <DatePicker type={tripType === "round_trip" ? "range" : "single"}
                             label={tripType === "round_trip" ? "Thời gian chuyến đi" : "Thời gian"}
-                            placeholder={tripType === "round_trip" ? "Chọn ngày đi - ngày về" : "Chọn ngày đi"}/>
+                            placeholder={tripType === "round_trip" ? "Chọn ngày đi - ngày về" : "Chọn ngày đi"}
+                            onChange={(date, dates) => {
+                                if (tripType === "round_trip") {
+                                    setDepartureDate(dates[0] ?? null);
+                                    setReturnDate(dates[1] ?? null);
+                                } else {
+                                    setDepartureDate(dates[0] ?? null);
+                                    setReturnDate(null);
+                                }
+                                console.log(date);
+                                console.log(departureDate);
+                                console.log(returnDate);
+                            }}/>
                 <PassangerNumber/>
                 <button className="search-button">Tìm kiếm</button>
             </div>
