@@ -25,86 +25,6 @@
     height: 100%;
 }
 
-.flight-item .split-box .item-info-box .grid {
-    grid-template-columns: 0.1fr 1fr 0.9fr 1fr;
-    gap: 10px;
-}
-
-/* =================== img =================== */
-.flight-item .split-box .item-info-box .grid img {
-    height: 36px;
-    width: 36px;
-    object-fit: fill;
-    border-radius: 50%;
-    border: 1px solid lightgrey;
-}
-
-/* ============== departure-box ============== */
-/* =============== arrival-box =============== */
-.flight-item .split-box .item-info-box .grid .departure-box,
-.flight-item .split-box .item-info-box .grid .arrival-box {
-    gap: 4px;
-}
-
-.flight-item .split-box .item-info-box .grid .arrival-box {
-    align-items: flex-end;
-    padding-right: 15px;
-}
-
-.flight-item .split-box .item-info-box .grid .departure-box .time,
-.flight-item .split-box .item-info-box .grid .arrival-box .time {
-    font-weight: bold;
-    font-size: var(--font-size-m);
-}
-
-.flight-item .split-box .item-info-box .grid .departure-box .code-and-date,
-.flight-item .split-box .item-info-box .grid .arrival-box .code-and-date {
-    color: var(--color-gray);
-}
-
-/* ============= travel-stop-box ============= */
-.flight-item .split-box .item-info-box .grid .travel-stop-box {
-    font-size: var(--font-size-extra-s);
-    gap: 5px;
-}
-
-.flight-item .split-box .item-info-box .grid .travel-stop-box .route-box {
-    display: flex;
-    align-items: center;
-    width: 100%;
-}
-
-.flight-item .split-box .item-info-box .grid .travel-stop-box .route-box .route-dot {
-    width: 4px;
-    height: 4px;
-    border: 1px solid var(--color-dark);
-    border-radius: 50%;
-}
-
-.flight-item .split-box .item-info-box .grid .travel-stop-box .route-box .route-line {
-    flex: 1;
-    height: 1px;
-    background: var(--color-dark);
-}
-
-.flight-item .split-box .item-info-box .grid .travel-stop-box .route-box .stop-label {
-    border: 1px solid gray;
-    border-radius: 4px;
-    padding: 4px 6px;
-    font-size: 12px;
-}
-
-.flight-item .split-box .item-info-box .grid .travel-stop-box .route-box .direct-text {
-    color: white;
-    padding: 4px 6px;
-    border-radius: 4px;
-    background: var(--color-green);
-}
-
-.flight-item .split-box .item-info-box .grid .travel-stop-box > span {
-    text-align: center;
-}
-
 /* =================================================================== */
 /* =========================== pricing-box =========================== */
 /* =================================================================== */
@@ -121,7 +41,7 @@
 
 .flight-item .split-box .pricing-box .more-info-box .left-box {
     justify-content: center;
-    gap: 5px;
+    gap: 10px;
     color: var(--color-gray);
 }
 
@@ -141,6 +61,7 @@
 
 .flight-item .split-box .pricing-box .more-info-box .right-box span {
     font-weight: bold;
+    font-size: var(--font-size-m);
 }
 
 /* =============== buttons-box =============== */
@@ -149,7 +70,8 @@
     gap: 12px;
 }
 
-.flight-item .split-box .pricing-box .button-box button {
+.flight-item .split-box .pricing-box .button-box button,
+.flight-item .fares-box .fare .fare-detail-button {
     padding: 6px 12px;
     color: var(--color-light-blue);
     background: none;
@@ -159,10 +81,72 @@
     height: 35px;
 }
 
-.flight-item .split-box .pricing-box .button-box button:hover {
+.flight-item .split-box .pricing-box .button-box button:hover,
+.flight-item .fares-box .fare .fare-detail-button:hover {
     background: var(--color-extra-light-blue);
 }
 
 .flight-item .split-box .pricing-box .button-box .fare-options-button {
     border: none;
+}
+
+/* =================================================================== */
+/* ============================ fares-box ============================ */
+/* =================================================================== */
+.flight-item .fares-box {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    border-top: 1px solid lightgrey;
+    margin: 15px -15px 0;
+    padding: 15px 15px 0;
+    color: var(--color-dark);
+}
+
+.flight-item .fares-box .fare {
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid lightgrey;
+    gap: 10px;
+}
+
+.flight-item .fares-box .fare h1 {
+    font-size: var(--font-size-s);
+    font-weight: bold;
+    margin: 0;
+}
+
+.flight-item .fares-box .fare .fare-util-box {
+    gap: 5px;
+}
+
+.flight-item .fares-box .fare .fare-util-box i {
+    font-size: var(--font-size-extra-s);
+    color: var(--color-gray);
+}
+
+.flight-item .fares-box .fare .fare-price {
+    font-size: var(--font-size-m);
+    font-weight: bold;
+}
+
+/* =================================================================== */
+/* ============================== popup ============================== */
+/* =================================================================== */
+.fare-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.fare-popup {
+    position: relative;
+    width: 700px;
+    overflow-y: auto;
+    background: white;
+    color: var(--color-dark);
+    padding: 30px;
+    border-radius: 12px;
 }

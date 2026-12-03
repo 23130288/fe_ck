@@ -19,7 +19,10 @@ export default function SearchBarTour() {
                         <input type="text" placeholder="Bạn sẽ bắt đầu ở đâu?"/>
                     </div>
                 </div>
-                <DatePicker type="single" label="Thời gian" placeholder="Chọn ngày đi"/>
+                <DatePicker type="single" label="Thời gian" placeholder="Chọn ngày đi"
+                            onChange={(date) => {
+                                console.log("Ngày đi:", date);
+                            }}/>
                 <button className="search-button">Tìm kiếm</button>
             </div>
         </div>

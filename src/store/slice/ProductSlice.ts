@@ -1,5 +1,8 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 
+import type FareOption from "../../type/FareOption.tsx";
+import type {AirportInfo, FlightSegment} from "../../type/Flight.tsx";
+
 export interface Tour {
     id: number;
     product_type: "tour";
@@ -50,53 +53,26 @@ export interface Flight {
     product_type: "flight";
     trip_type: "one_way" | "round_trip";
     flight_type: "domestic" | "international";
+
     airline: string;
     airline_logo: string;
     flight_number: string;
-    departure: {
-        airport: string;
-        airport_code: string;
-        city: string;
-        country: string;
-        date: string;
-        time: string;
-    };
-    arrival: {
-        airport: string;
-        airport_code: string;
-        city: string;
-        country: string;
-        date: string;
-        time: string;
-    };
+
+    departure: AirportInfo;
+    arrival: AirportInfo;
     duration: string;
     stops: number;
-    return_departure?: {
-        airport: string;
-        airport_code: string;
-        city: string;
-        country: string;
-        date: string;
-        time: string;
-    };
-    return_arrival?: {
-        airport: string;
-        airport_code: string;
-        city: string;
-        country: string;
-        date: string;
-        time: string;
-    };
+    segments?: FlightSegment[];
+
+    return_departure?: AirportInfo;
+    return_arrival?: AirportInfo;
     return_duration?: string;
     return_stops?: number;
-    cabin_class: string[];
+    return_segments?: FlightSegment[];
+
     price: number;
     seats_available: number;
-    baggage: {
-        carry_on: string;
-        checked: string;
-    };
-    status: string;
+    fare_options: FareOption[];
 }
 
 interface ProductState {

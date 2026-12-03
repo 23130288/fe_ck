@@ -15,7 +15,10 @@ export default function SearchBarHotel() {
                         <input type="text" placeholder="Thành phố, ..."/>
                     </div>
                 </div>
-                <DatePicker type="range" label="Nhận - Trả phòng" placeholder="Chọn ngày nhận - trả phòng"/>
+                <DatePicker type="range" label="Nhận - Trả phòng" placeholder="Chọn ngày nhận - trả phòng"
+                            onChange={(date) => {
+                                console.log("Ngày đi:", date);
+                            }}/>
                 <PassangerNumber/>
                 <button className="search-button">Tìm kiếm</button>
             </div>

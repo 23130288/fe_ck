@@ -13,7 +13,10 @@ export default function SearchBarAttractions() {
                         <input type="text" placeholder="Bạn muốn đi đâu?"/>
                     </div>
                 </div>
-                <DatePicker type="single" label="Thời gian" placeholder="Chọn ngày đi"/>
+                <DatePicker type="single" label="Thời gian" placeholder="Chọn ngày đi"
+                            onChange={(date) => {
+                                console.log("Ngày đi:", date);
+                            }}/>
                 <button className="search-button">Tìm kiếm</button>
             </div>
         </div>
