@@ -2,23 +2,27 @@ import "../../css/components/FlightRouteDetail.css";
 
 import type {Flight} from "../../store/slice/ProductSlice.ts";
 import type FareOption from "../../type/FareOption.tsx";
+import type {FlightSegment} from "../../type/Flight.tsx";
 
-export interface FlightRouteProps {
+interface FlightRouteProps {
     departure: Flight["departure"];
     arrival: Flight["arrival"];
     flight: Flight;
     fare: FareOption;
+    duration: string;
+    stops: number;
+    segments?: FlightSegment[];
 }
 
-export default function FlightRouteDetail({departure, arrival, flight}: FlightRouteProps) {
+export default function FlightRouteDetail({departure, arrival, flight, fare, duration, stops, segments}: FlightRouteProps) {
     return (<>
         <div className="flight-route-detail flex vertical">
             <h1>Chuyến bay đến {arrival.city}</h1>
-            <span>{flight.stops === 0 ? "Direct" : `${flight.stops} stops`} . {flight.duration}</span>
+            <span>{stops === 0 ? "Direct" : `${stops} stops`} . {duration}</span>
             <div className="split-box">
                 <div className="flight-detail-box flex vertical">
-                    {flight.segments && flight.segments.length > 0 ? (
-                        flight.segments.map((segment, index) => (
+                    {segments && segments.length > 0 ? (
+                        segments.map((segment, index) => (
                             <div className="segment-group flex vertical" key={index}>
                                 <div className="segment-main">
                                     <div className="segment-timeline">
@@ -49,19 +53,22 @@ export default function FlightRouteDetail({departure, arrival, flight}: FlightRo
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="airline-box">
+                                    <div className="airline-box flex horizontal">
                                         <img src={segment.airline_logo} alt={segment.airline}/>
-                                        <span>{segment.airline}</span>
-                                        <span>{segment.flight_number}</span>
+                                        <div className="airline-info-box flex vertical">
+                                            <span>{segment.airline}</span>
+                                            <span>{segment.flight_number} . {fare.cabin_class}</span>
+                                            <span>Thời gian bay {segment.duration}</span>
+                                        </div>
                                     </div>
                                 </div>
-                                {index < flight.segments!.length - 1 && (
+                                {index < segments.length - 1 && (
                                     <div className="layover-item flex">
                                         <div className="route-marker flex vertical">
                                             <span className="route-dashed-line"></span>
                                         </div>
                                         <div className="route-content">
-                                            <span>Layover {segment.layover_duration}</span>
+                                            <span><i className="fa-regular fa-clock"></i> Layover {segment.layover_duration}</span>
                                         </div>
                                     </div>
                                 )}
@@ -92,10 +99,12 @@ export default function FlightRouteDetail({departure, arrival, flight}: FlightRo
                                     </div>
                                 </div>
                             </div>
-                            <div className="airline-box">
+                            <div className="airline-box flex horizontal">
                                 <img src={flight.airline_logo} alt={flight.airline}/>
-                                <span>{flight.airline}</span>
-                                <span>{flight.flight_number}</span>
+                                <div className="airline-info-box flex vertical">
+                                    <span>{flight.airline}</span>
+                                    <span>{flight.flight_number}</span>
+                                </div>
                             </div>
                         </div>
                     )}

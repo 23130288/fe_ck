@@ -132,21 +132,135 @@
 /* =================================================================== */
 /* ============================== popup ============================== */
 /* =================================================================== */
-.fare-popup-overlay {
+.flight-item .fare-popup-overlay {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.55);
     justify-content: center;
     align-items: center;
     z-index: 9999;
+    overflow-y: auto;
+    padding: 40px 20px;
 }
 
-.fare-popup {
+.flight-item .fare-popup-overlay .fare-popup {
     position: relative;
     width: 700px;
-    overflow-y: auto;
+    overflow: visible;
+    margin: auto 0;
     background: white;
     color: var(--color-dark);
     padding: 30px;
     border-radius: 12px;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content {
+    gap: 15px;
+}
+
+/* =============== upper-popup =============== */
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .upper-popup {
+    border-bottom: 1px solid lightgrey;
+    padding-bottom: 10px;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .upper-popup h1 {
+    margin: 0;
+    font-size: var(--font-size-l);
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .upper-popup .popup-close {
+    background: none;
+    border: none;
+    color: var(--color-gray);
+    font-size: var(--font-size-s);
+    cursor: pointer;
+    animation: ease 0.2s;
+    padding: 10px;
+    height: 35px;
+    width: 35px;
+    border-radius: 5px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .upper-popup .popup-close:hover {
+    background: var(--color-grayish);
+}
+
+/* =============== fare-info-box =============== */
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box {
+    grid-template-columns: 0.4fr 1fr;
+    padding: 20px 0;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .baggage-box {
+    border-top: 1px solid lightgrey;
+    border-bottom: 1px solid lightgrey;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-rules-box {
+    border-bottom: 1px solid lightgrey;
+    padding-top: 0;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box .left-box {
+    padding-right: 20px;
+    border-right: 1px solid lightgrey;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box .left-box h1 {
+    font-size: var(--font-size-m);
+    margin: 0;
+    font-weight: bold;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box .left-box span {
+    font-size: var(--font-size-s);
+    margin-top: 2px;
+    line-height: 1.5;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box .right-box {
+    padding-left: 20px;
+    color: var(--color-dark);
+    gap: 10px;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box .right-box .fare-info-item {
+    align-items: center;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box .right-box .fare-info-item .label-box {
+    align-items: center;
+    gap: 15px;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-info-box .right-box .fare-info-item i {
+    font-size: var(--font-size-l);
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .fare-rules-box .right-box {
+    gap: 20px;
+}
+
+    /* =============== finalize-box =============== */
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .finalize-box {
+    align-items: center;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .finalize-box > span {
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+}
+
+.flight-item .fare-popup-overlay .fare-popup .fare-popup-content .finalize-box .popup-confirm {
+    font-size: var(--font-size-m);
+    color: white;
+    background: var(--color-blue);
+    padding: 15px 20px;
+    border: none;
+    border-radius: 5px;
 }

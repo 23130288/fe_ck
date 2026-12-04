@@ -80,30 +80,79 @@ export default function FlightItem({flight}: FlightItemProps) {
             {selectedFare && (
                 <div className="fare-popup-overlay flex" onClick={() => setSelectedFare(null)}>
                     <div className="fare-popup" onClick={(e) => e.stopPropagation()}>
-                        <div className="upper-popup flex horizontal space-between">
-                            <h1>Chuyến bay của bạn đến {flight.arrival.city}</h1>
-                            <button className="popup-close" onClick={() => setSelectedFare(null)}>
-                                <i className="fa-solid fa-xmark"></i>
-                            </button>
-                        </div>
-                        <FlightRouteDetail departure={flight.departure}
-                                           arrival={flight.arrival}
-                                           fare={selectedFare}
-                                           flight={flight}/>
-                        {flight.trip_type === "round_trip" && (
-                            <FlightRouteDetail departure={flight.return_departure!}
-                                               arrival={flight.return_arrival!}
-                                               fare={selectedFare}
-                                               flight={flight}/>
-                        )}
-                        <div className="finalize-box flex horizontal space-between">
-                            <span>{selectedFare.price.toLocaleString("vi-VN")} VNĐ</span>
-                            <button className="popup-confirm" onClick={() => {
-                                navigate("/ct_orderPage", {
-                                    state: {type: "flight", flight, selectedFare},
-                                });
-                            }}>Tiếp tục
-                            </button>
+                        <div className="fare-popup-content flex vertical">
+                            <div className="upper-popup flex horizontal space-between">
+                                <h1>Chuyến bay của bạn đến {flight.arrival.city}</h1>
+                                <button className="popup-close" onClick={() => setSelectedFare(null)}>
+                                    <i className="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                            <FlightRouteDetail departure={flight.departure} arrival={flight.arrival} flight={flight}
+                                               fare={selectedFare} duration={flight.duration} stops={flight.stops}
+                                               segments={flight.segments}/>
+                            {flight.trip_type === "round_trip" && (
+                                <FlightRouteDetail departure={flight.return_departure!} arrival={flight.return_arrival!}
+                                                   flight={flight}
+                                                   fare={selectedFare} duration={flight.return_duration!}
+                                                   stops={flight.return_stops ?? 0} segments={flight.return_segments}/>
+                            )}
+                            <div className="baggage-box fare-info-box grid">
+                                <div className="left-box flex vertical">
+                                    <h1>Hành lý</h1>
+                                    <span>Tổng số lượng hành lý trong gói</span>
+                                </div>
+                                <div className="right-box flex vertical">
+                                    <div className="fare-info-item flex horizontal space-between">
+                                        <div className="label-box flex horizontal">
+                                            <i className="fa-solid fa-suitcase"></i>
+                                            <div className="flex vertical">
+                                                <span>Xách tay</span>
+                                                <span>{selectedFare.baggage.carry_on}</span>
+                                            </div>
+                                        </div>
+                                        {selectedFare.baggage.carry_on !== "Not included" ? (
+                                                <span className="green">Có bao gồm</span>)
+                                            : (<span className="red">Không bao gồm</span>)}
+                                    </div>
+                                    <div className="fare-info-item flex horizontal space-between">
+                                        <div className="label-box flex horizontal">
+                                            <i className="fa-solid fa-suitcase-rolling"></i>
+                                            <div className="flex vertical">
+                                                <span>Hành lý ký gửi</span>
+                                                <span>{selectedFare.baggage.checked}</span>
+                                            </div>
+                                        </div>
+                                        {selectedFare.baggage.checked !== "Not included" ? (
+                                                <span className="green">Có bao gồm</span>)
+                                            : (<span className="red">Không bao gồm</span>)}
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="fare-rules-box fare-info-box grid">
+                                <div className="left-box flex vertical">
+                                    <h1>Chính sách</h1>
+                                    <span>Thông tin chính sách hữu dụng</span>
+                                </div>
+                                <div className="right-box flex vertical">
+                                    <div className="fare-info-item flex horizontal">
+                                        <i className="fa-solid fa-hand-holding-dollar"></i>
+                                        <span>{selectedFare.refundable ? "Được phép hoàn vé" : "Không được hoàn vé"}</span>
+                                    </div>
+                                    <div className="fare-info-item flex horizontal">
+                                        <i className="fa-solid fa-rotate"></i>
+                                        <span>{selectedFare.changeable ? "Được phép đổi vé" : "Không được đổi vé"}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="finalize-box flex horizontal space-between">
+                                <span>{selectedFare.price.toLocaleString("vi-VN")} VNĐ</span>
+                                <button className="popup-confirm" onClick={() => {
+                                    navigate("/ct_orderPage", {
+                                        state: {type: "flight", flight, selectedFare},
+                                    });
+                                }}>Tiếp tục
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
