@@ -1,0 +1,93 @@
+.wallet {
+    width: 100%;
+    padding: 24px;
+    border: 1px solid #e7eaf0;
+    border-radius: 12px;
+    background-color: #fff;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+
+}
+
+.wallet-header {
+    max-width: 600px;
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.wallet-header img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.wallet-info {
+    border-left-style: solid;
+    padding-left: 14px;
+    max-width: 400px;
+    flex: 1;
+}
+
+.wallet-info h2 {
+    margin: 0 0 8px;
+    color: #262f3d;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.wallet-info p {
+    margin: 0 0 16px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.wallet-info strong {
+    display: block;
+    color: #003b95;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.wallet-footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #e7eaf0;
+}
+
+.wallet-footer a {
+    color: #006ce4;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.wallet-footer a:hover {
+    color: #004fa8;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .wallet {
+        padding: 16px;
+    }
+
+    .wallet-header {
+        gap: 12px;
+    }
+
+    .wallet-header img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .wallet-info h2 {
+        font-size: 18px;
+    }
+
+    .wallet-info strong {
+        font-size: 20px;
+    }
+}
