@@ -99,8 +99,8 @@ export default function FlightItem({flight}: FlightItemProps) {
                         <div className="finalize-box flex horizontal space-between">
                             <span>{selectedFare.price.toLocaleString("vi-VN")} VNĐ</span>
                             <button className="popup-confirm" onClick={() => {
-                                navigate("/", {
-                                    state: {flight, selectedFare},
+                                navigate("/ct_orderPage", {
+                                    state: {type: "flight", flight, selectedFare},
                                 });
                             }}>Tiếp tục
                             </button>
