@@ -42,6 +42,7 @@ body {
 /* ============ display ============ */
 .flex {
     display: flex;
+    gap: 5px;
 }
 
 .grid {
@@ -63,4 +64,13 @@ body {
 /* ============ font ============ */
 .bold {
     font-weight: bold;
+}
+
+/* ============ color ============ */
+.green {
+    color: var(--color-green);
+}
+
+.red {
+    color: var(--color-red);
 }

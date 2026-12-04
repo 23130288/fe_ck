@@ -1,9 +1,24 @@
+.flight-route-detail {
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.flight-route-detail h1 {
+    margin: 0;
+    font-size: var(--font-size-m);
+}
+
+.flight-route-detail > span {
+    margin-bottom: 10px;
+    color: var(--color-gray);
+}
+
 /* =================================================================== */
 /* ======================== flight-detail-box ======================== */
 /* =================================================================== */
 .flight-route-detail .split-box .segment-main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 150px;
+    grid-template-columns: 1fr 0.8fr;
     gap: 20px;
     align-items: center;
 }
@@ -82,23 +97,19 @@
 /* =================================================================== */
 /* =========================== airline-box =========================== */
 /* =================================================================== */
-.airline-box {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+.flight-route-detail .split-box .segment-main .airline-box {
     justify-content: center;
     gap: 6px;
     padding: 12px;
-    border-left: 1px solid #e5e5e5;
-    min-width: 0;
+    color: var(--color-gray);
 }
 
 .airline-box img {
-    width: 36px;
-    height: 36px;
+    width: 24px;
+    height: 24px;
     object-fit: contain;
 }
 
 .airline-box span {
-    font-size: 13px;
+    font-size: var(--font-size-s);
 }
