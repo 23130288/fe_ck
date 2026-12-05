@@ -1,0 +1,181 @@
+.voucher-card {
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    min-width: 500px;
+    min-height: 150px;
+    overflow: hidden;
+    border: 1px solid #dce5ef;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(20, 54, 91, 0.08);
+    color: #1a2b3c;
+    font-family: var(--font), Arial, sans-serif;
+}
+
+.voucher-card__brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(145deg, #0879e8, #0055bc);
+    color: #fff;
+}
+
+.voucher-card__brand::before,
+.voucher-card__brand::after {
+    position: absolute;
+    right: -9px;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #dce5ef;
+    border-radius: 50%;
+    background: #fff;
+    content: "";
+}
+
+.voucher-card__brand::before {
+    top: -10px;
+}
+
+.voucher-card__brand::after {
+    bottom: -10px;
+}
+
+.voucher-card__brand-mark {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.voucher-card__brand-name {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.voucher-card__content {
+    min-width: 0;
+    padding: 18px 22px 16px;
+}
+
+.voucher-card__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.voucher-card__label {
+    color: #68798b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.voucher-card__status {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    padding: 5px 10px;
+    background: #e9f8ef;
+    color: #16834a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.voucher-card__status--used {
+    background: #eef1f5;
+    color: #667487;
+}
+
+.voucher-card__status--expired {
+    background: #fff0ed;
+    color: #c64b39;
+}
+
+.voucher-card__code {
+    overflow-wrap: anywhere;
+    margin: 8px 0 5px;
+    color: #123b68;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+}
+
+.voucher-card__description {
+    margin: 0;
+    color: #536579;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.voucher-card__expiry {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    color: #7a8796;
+    font-size: 12px;
+}
+
+.voucher-card--used .voucher-card__brand,
+.voucher-card--expired .voucher-card__brand {
+    background: linear-gradient(145deg, #8793a1, #687687);
+}
+
+@media (max-width: 480px) {
+    .voucher-card {
+        grid-template-columns: 78px minmax(0, 1fr);
+        min-height: 0;
+        border-radius: 12px;
+    }
+
+    .voucher-card__brand-mark {
+        width: 40px;
+        height: 40px;
+        font-size: 26px;
+    }
+
+    .voucher-card__brand-name {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .voucher-card__content {
+        padding: 15px 14px;
+    }
+
+    .voucher-card__topline {
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .voucher-card__status {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .voucher-card__code {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .voucher-card {
+        transition: box-shadow 160ms ease, transform 160ms ease;
+    }
+
+    .voucher-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(20, 54, 91, 0.13);
+    }
+}

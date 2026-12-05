@@ -60,7 +60,7 @@ export default function PaymentMethod() {
         <div className="payment-page">
             <div className="sub_header payment-header">
                 <div>
-                    <h2>Phương thức thanh toán</h2>
+                    <h2>Thẻ</h2>
                 </div>
                 <button type="button" className="payment-add-button" onClick={() => setShowAddPaymentMethod(true)}>
                     <i className="fa-solid fa-plus"></i>

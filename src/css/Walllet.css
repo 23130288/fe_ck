@@ -1,6 +1,7 @@
 .wallet {
     width: 100%;
     padding: 24px;
+    margin: 40 auto;
     border: 1px solid #e7eaf0;
     border-radius: 12px;
     background-color: #fff;
@@ -10,28 +11,33 @@
 }
 
 .wallet-header {
-    max-width: 600px;
     display: flex;
-    justify-items: center;
+    justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 10px;
 }
-
-.wallet-header img {
-    width: 100px;
-    height: 100px;
-    object-fit: contain;
+.wallet-info:hover {
+    transform: scale(1.005);
+    cursor: pointer;
 }
 
 .wallet-info {
-    border-left-style: solid;
-    padding-left: 14px;
-    max-width: 400px;
-    flex: 1;
+    border: 1px solid #e7eaf0;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    min-width: 200px;
+    max-width: 300px;
 }
 
 .wallet-info h2 {
     margin: 0 0 8px;
+    color: #262f3d;
+    font-size: 20px;
+    font-weight: 700;
+}
+.wallet-vouchers h2{
+  margin: 0 0 8px;
     color: #262f3d;
     font-size: 20px;
     font-weight: 700;
@@ -48,6 +54,23 @@
     color: #003b95;
     font-size: 24px;
     font-weight: 700;
+}
+
+.wallet-vouchers {
+    margin-top: 28px;
+}
+
+.wallet-vouchers h2 {
+    margin: 0 0 16px;
+    color: #262f3d;
+    font-size: 20px;
+}
+
+.vouchers-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 .wallet-footer {
