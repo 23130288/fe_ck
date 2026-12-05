@@ -28,7 +28,7 @@ export default function PaymentMethod() {
             id: 2,
             brand: "BANK",
             name: "Nguyen Van A",
-            detail: "1234 •••• 5678 — Vietcombank",
+            detail: "1234 •••• 5678",
             bankName: "Vietcombank",
             citizenId: "012345678901"
         }
@@ -60,11 +60,11 @@ export default function PaymentMethod() {
         <div className="payment-page">
             <div className="sub_header payment-header">
                 <div>
-                    <h2>Phương thức thanh toán của bạn</h2>
+                    <h2>Thẻ</h2>
                 </div>
                 <button type="button" className="payment-add-button" onClick={() => setShowAddPaymentMethod(true)}>
                     <i className="fa-solid fa-plus"></i>
-                    Thêm phương thức
+                    Thêm
                 </button>
             </div>
 
@@ -92,7 +92,7 @@ export default function PaymentMethod() {
                             {method.expires && <small>Hết hạn: {method.expires}</small>}
                             {method.address && <small>Địa chỉ đăng kí thẻ: {method.address}</small>}
                             {method.zipCode && <small>Mã ZIP: {method.zipCode}</small>}
-                            {method.bankName && <small>Ngân hàng: {method.bankName}</small>}
+                            {method.bankName && <small>Ngân hàng {method.bankName}</small>}
                             {method.citizenId && <small>Số CCCD: {method.citizenId}</small>}
                         </div>
                         <div className="payment-actions">

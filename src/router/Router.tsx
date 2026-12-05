@@ -10,6 +10,7 @@ import {User} from '../pages/User.tsx'
 
 import Login from "../pages/login.tsx";
 import Register from "../pages/register.tsx";
+import Wallet from "../pages/Wallet.tsx";
 
 import Layout from "./Layout.tsx";
 import ErrorPage from "./ErrorPage.tsx";
@@ -127,6 +128,10 @@ export const router = createBrowserRouter([
             {
                 path: 'register',
                 element: <Register/>
+            },
+            {
+                path: "wallet",
+                element: <Wallet/>
             }
         ]
     },
