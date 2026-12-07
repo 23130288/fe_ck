@@ -1,5 +1,5 @@
 import { useState } from "react";
-import AddPaymentMethod, {type PaymentMethodDraft} from "../AddPaymentMethod.tsx";
+import AddPaymentMethod, {type PaymentMethodDraft} from "./AddPaymentMethod.tsx";
 
 export type PaymentMethodItem = {
     id: number;

@@ -6,10 +6,8 @@ import {Link, useSearchParams} from 'react-router-dom'
 import UserInfor from "../components/user/UserInfo.tsx";
 import Notification from "../components/user/Notification.tsx";
 import {Order} from "../components/user/Order.tsx";
-import Voucher from "../components/user/Voucher.tsx";
 import Support from "../components/user/Support.tsx";
 import Wishlist from "../components/user/Wishlist.tsx";
-import PaymentMethod from "../components/user/PaymentMethod.tsx";
 
 export function User() {
     const [searchParams] = useSearchParams()
@@ -34,15 +32,11 @@ export function User() {
                                 khoản</Link>
                             <Link to="/user?type=order" className={type === "order" ? "selected" : "item"}>Đơn
                                 hàng</Link>
-                            <Link to="/user?type=voucher"
-                                  className={type === "voucher" ? "selected" : "item"}>Voucher</Link>
                             <Link to="/user?type=notification"
                                   className={type === "notification" ? "selected" : "item"}>Thông
                                 báo</Link>
                             <Link to="/user?type=wishlist"
                                   className={type === "wishlist" ? "selected" : "item"}>Trang đã thích</Link>
-                            <Link to="/user?type=payment"
-                                  className={type === "payment" ? "selected" : "item"}>Phương thức thanh toán</Link>
                             <Link to="/user?type=support" className={type === "support" ? "selected" : "item"}>Hỗ
                                 trợ</Link>
                         </div>
@@ -53,10 +47,8 @@ export function User() {
                             {type === "info" && <UserInfor/>}
                             {type === "notification" && <Notification/>}
                             {type === "order" && <Order/>}
-                            {type === "voucher" && <Voucher/>}
                             {type === "support" && <Support/>}
                             {type === "wishlist" && <Wishlist/>}
-                            {type === "payment" && <PaymentMethod/>}
                         </div>
                     </div>
                 </div>
