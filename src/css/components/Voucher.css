@@ -127,6 +127,18 @@
     font-size: 12px;
 }
 
+.user-voucher-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 15px 24px;
+}
+
+.user-voucher-list .voucher-card {
+    width: 100%;
+    min-width: 0;
+}
+
 .voucher-card--used .voucher-card__brand,
 .voucher-card--expired .voucher-card__brand {
     background: linear-gradient(145deg, #8793a1, #687687);

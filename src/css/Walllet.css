@@ -36,13 +36,6 @@
     font-size: 20px;
     font-weight: 700;
 }
-.wallet-vouchers h2{
-  margin: 0 0 8px;
-    color: #262f3d;
-    font-size: 20px;
-    font-weight: 700;
-}
-
 .wallet-info p {
     margin: 0 0 16px;
     color: #6b7280;
@@ -54,23 +47,6 @@
     color: #003b95;
     font-size: 24px;
     font-weight: 700;
-}
-
-.wallet-vouchers {
-    margin-top: 28px;
-}
-
-.wallet-vouchers h2 {
-    margin: 0 0 16px;
-    color: #262f3d;
-    font-size: 20px;
-}
-
-.vouchers-list {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 16px;
 }
 
 .wallet-footer {
