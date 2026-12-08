@@ -1,5 +1,5 @@
 import {Link, useLocation, useSearchParams} from "react-router-dom";
-import "../../css/components/Voucher.css";
+import "../css/components/Voucher.css";
 
 type VoucherStatus = "available" | "used" | "expired";
 const statusLabels: Record<VoucherStatus, string> = {
