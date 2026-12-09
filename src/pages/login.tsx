@@ -19,8 +19,7 @@ export default function Login({onSuccess}: LoginProps) {
         setLoading(true);
 
         try {
-            const response = await login(email, password);
-            sessionStorage.setItem("userInfo", JSON.stringify(response.userInfo));
+            await login(email, password);
             if (onSuccess) {
                 onSuccess();
                 window.location.reload();

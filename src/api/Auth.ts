@@ -45,7 +45,6 @@ export async function login(email: string, password: string) {
     throw new Error("Không có hồ sơ người dùng");
   }
   const userInfo = {...userSnap.data(), email: user.email ?? ""};
-  sessionStorage.setItem("userInfo", JSON.stringify(userInfo));
   return {success: true, userInfo: userInfo as UserInfo, uid: user.uid};
 }
 
