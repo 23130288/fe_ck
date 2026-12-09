@@ -114,7 +114,7 @@ export const router = createBrowserRouter([
             },
             {
                 path: "ct_orderPage",
-                element: <Ct_OrderPage orders={null}/>
+                element: <Ct_OrderPage/>
             },
             {
                 path: "user",
