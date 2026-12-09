@@ -10,6 +10,7 @@ interface LoginProps {
 export default function Login({onSuccess}: LoginProps) {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [rememberMe, setRememberMe] = useState(true);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
@@ -19,8 +20,7 @@ export default function Login({onSuccess}: LoginProps) {
         setLoading(true);
 
         try {
-            const response = await login(email, password);
-            sessionStorage.setItem("userInfo", JSON.stringify(response.userInfo));
+            await login(email, password, rememberMe);
             if (onSuccess) {
                 onSuccess();
                 window.location.reload();
@@ -60,6 +60,16 @@ export default function Login({onSuccess}: LoginProps) {
                     autoComplete="current-password"
                     required
                 />
+
+                <label className="login-remember" htmlFor="login-remember">
+                    <input
+                        id="login-remember"
+                        type="checkbox"
+                        checked={rememberMe}
+                        onChange={e => setRememberMe(e.target.checked)}
+                    />
+                    <span>Duy trì đăng nhập</span>
+                </label>
 
                 {error && <p className="login-card-error" role="alert">{error}</p>}
 

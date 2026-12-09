@@ -58,6 +58,25 @@
     outline: 3px solid rgba(0, 108, 228, 0.12);
 }
 
+.login-card .login-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    color: #293b50;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.login-card .login-remember input {
+    width: 16px;
+    min-height: 16px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--color-blue);
+}
+
 .login-card .login-card-error {
     margin: 0 0 14px;
     color: #c0392b;
