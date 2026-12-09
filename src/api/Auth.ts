@@ -1,4 +1,11 @@
-import {signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut} from "firebase/auth";
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  createUserWithEmailAndPassword,
+  setPersistence,
+  signInWithEmailAndPassword,
+  signOut
+} from "firebase/auth";
 import {doc, getDoc, setDoc} from "firebase/firestore";
 import {auth, db} from "../firebase.ts";
 
@@ -24,13 +31,14 @@ interface UserInfo {
   };
 }
 
-export async function login(email: string, password: string) {
+export async function login(email: string, password: string, rememberMe = true) {
   if (email.trim() === '') {
     throw new Error("Vui lòng nhập email");
   }
   if (password === '') {
     throw new Error("Vui lòng nhập mật khẩu");
   }
+  await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
   let credential;
   try {
     credential = await signInWithEmailAndPassword(auth, email.trim().toLowerCase(), password);
