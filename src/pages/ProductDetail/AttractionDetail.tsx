@@ -251,7 +251,7 @@ export default function AttractionDetail({product}: AttractionDetailProps) {
                                                         onClick={() => navigate("/ct_orderPage", {
                                                             state: {
                                                                 type: "attraction", product, ticket,
-                                                                selectedDate, passengers: {adults, teens, kids,}
+                                                                selectedDate,selectedTime, passengers: {adults, teens, kids,}
                                                             }
                                                         })}>Tiếp tục
                                                 </button>
