@@ -6,11 +6,12 @@ import PassangerNumber from "../PassangerNumber.tsx";
 import DatePicker from "../DatePicker.tsx";
 
 interface SearchBarFlightProps {
-    tripType: string;
-    setTripType: (value: string) => void;
+    tripType: string,
+    setTripType: (value: string) => void,
+    onSearch?: () => void
 }
 
-export default function SearchBarFlight({tripType, setTripType}: SearchBarFlightProps) {
+export default function SearchBarFlight({tripType, setTripType, onSearch}: SearchBarFlightProps) {
     const [departureDate, setDepartureDate] = useState<Date | null>(null);
     const [returnDate, setReturnDate] = useState<Date | null>(null);
     return (<>
@@ -58,7 +59,7 @@ export default function SearchBarFlight({tripType, setTripType}: SearchBarFlight
                                 console.log(returnDate);
                             }}/>
                 <PassangerNumber/>
-                <button className="search-button">Tìm kiếm</button>
+                <button className="search-button" type="button" onClick={onSearch}>Tìm kiếm</button>
             </div>
         </div>
     </>);

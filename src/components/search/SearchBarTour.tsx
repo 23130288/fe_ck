@@ -1,7 +1,11 @@
 import "../../css/components/search/SearchBar.css"
 import DatePicker from "../DatePicker.tsx";
 
-export default function SearchBarTour() {
+interface SearchBarTourProps {
+    onSearch?: () => void
+}
+
+export default function SearchBarTour({onSearch}: SearchBarTourProps) {
     return (<>
         <div className="search-box">
             <div className="search-filters-box">
@@ -23,7 +27,7 @@ export default function SearchBarTour() {
                             onChange={(date) => {
                                 console.log("Ngày đi:", date);
                             }}/>
-                <button className="search-button">Tìm kiếm</button>
+                <button className="search-button" type="button" onClick={onSearch}>Tìm kiếm</button>
             </div>
         </div>
     </>);
