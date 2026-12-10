@@ -1,0 +1,482 @@
+.attraction-detail .section-images {
+    grid-template-columns: 1fr 1fr;
+    height: 400px;
+    overflow: hidden;
+}
+
+.attraction-detail .section-images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 5px;
+}
+
+.attraction-detail .section-images .sub-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+}
+
+.attraction-detail .section-main-split {
+    grid-template-columns: 1fr 0.5fr;
+    gap: 30px;
+    font-size: var(--font-size-m);
+    color: var(--color-dark);
+}
+
+.attraction-detail .section-main-split h2 {
+    font-size: var(--font-size-l);
+    font-weight: bold;
+    margin: 0;
+}
+
+.attraction-detail .section-main-split h3 {
+    font-size: var(--font-size-m);
+    font-weight: bold;
+    margin: 0;
+}
+
+/* ==================================================================================== */
+/* ===================================== left-main ==================================== */
+/* ==================================================================================== */
+.attraction-detail .section-main-split .left-main,
+.attraction-detail .section-main-split .left-main .main-section-overview {
+    gap: 20px;
+    padding-bottom: 10px;
+}
+
+/* ================================= cancelation-box ================================== */
+.attraction-detail .section-main-split .left-main .main-section-overview .cancelation-box {
+    gap: 10px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-overview .cancelation-box > i {
+    margin-top: 3px;
+}
+
+/* ================================= duration ========================================= */
+.attraction-detail .section-main-split .left-main .main-section-overview .duration-box {
+    gap: 10px;
+}
+
+/* ================================= description ===================================== */
+.attraction-detail .main-section-overview .description {
+    text-align: justify;
+}
+
+/* ================================= list-why-visits ================================= */
+.attraction-detail .list-why-visits {
+    gap: 12px;
+}
+
+.attraction-detail .list-why-visits span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =================================== services-box =================================== */
+.attraction-detail .section-main-split .left-main .main-section-overview .services-box {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-overview .services-box .included-box,
+.attraction-detail .section-main-split .left-main .main-section-overview .services-box .excluded-box {
+    gap: 12px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-overview .services-box h2 {
+    margin-bottom: 5px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-overview .services-box span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* =================================== itenary-info =================================== */
+.attraction-detail .section-main-split .left-main .main-section-itenary-info {
+    gap: 20px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-itenary-info .itenary-item {
+    gap: 16px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-itenary-info .itenary-item .itenary-timeline {
+    gap: 8px;
+    align-items: center;
+    width: 24px;
+    padding-top: 4px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-itenary-info .itenary-item .itenary-timeline .itenary-dot {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--color-dark);
+    border-radius: 50%;
+    background: white;
+    z-index: 1;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-itenary-info .itenary-item .itenary-timeline .itenary-line {
+    flex: 1;
+    min-height: 40px;
+    border-left: 1px dashed var(--color-dark);
+}
+
+.attraction-detail .section-main-split .left-main .main-section-itenary-info .itenary-item .itenary-content {
+    flex: 1;
+    gap: 8px;
+    padding-bottom: 20px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-itenary-info .itenary-item .itenary-content p {
+    font-size: var(--font-size-m);
+    margin: 0;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-itenary-info .itenary-item .destination-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    font-size: var(--font-size-m);
+}
+
+/* =============================== main-section-reviews =============================== */
+.attraction-detail .section-main-split .left-main .main-section-reviews {
+    gap: 18px;
+    padding-top: 30px;
+    border-top: 1px solid lightgrey;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-reviews .review-points-box {
+    align-items: center;
+    gap: 10px;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-reviews .review-points {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 4px 4px 4px 0;
+    background: var(--color-blue-dark);
+    color: white;
+    font-size: var(--font-size-m);
+}
+
+.attraction-detail .section-main-split .left-main .main-section-reviews .review-text {
+    font-weight: bold;
+    font-size: var(--font-size-m);
+}
+
+.attraction-detail .section-main-split .left-main .main-section-reviews .review-numbers {
+    color: var(--color-light-blue);
+    font-size: var(--font-size-m);
+}
+
+.attraction-detail .section-main-split .left-main .main-section-reviews .read-all-reviews {
+    width: 300px;
+    padding: 12px 24px;
+    border: 1px solid var(--color-blue);
+    border-radius: 8px;
+    background: white;
+    color: var(--color-blue);
+    font-size: var(--font-size-s);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.attraction-detail .section-main-split .left-main .main-section-reviews .read-all-reviews:hover {
+    background: var(--color-light-blue);
+    color: white;
+}
+
+/* ==================================================================================== */
+/* ==================================== right-main ==================================== */
+/* ==================================================================================== */
+.attraction-detail .section-main-split .right-main {
+
+}
+
+.attraction-detail .right-main .review-box {
+    gap: 12px;
+    border: 1px solid lightgrey;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.attraction-detail .right-main .review-box .review-points-box {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 16px 8px;
+}
+
+.attraction-detail .right-main .review-box .review-points-box .flex.vertical {
+    gap: 0;
+    justify-content: center;
+    text-align: right;
+}
+
+.attraction-detail .right-main .review-box .review-points-box .review-text {
+    font-size: var(--font-size-m);
+    color: var(--color-dark);
+    font-weight: bold;
+}
+
+.attraction-detail .right-main .review-box .review-points-box .review-numbers {
+    font-size: var(--font-size-s);
+    color: var(--color-light-blue);
+}
+
+.attraction-detail .right-main .review-box .review-points-box .review-points {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 6px 6px 6px 0;
+    background: var(--color-blue-dark);
+    color: white;
+    font-size: var(--font-size-l);
+}
+
+.attraction-detail .right-main .review-box .review-comments-box {
+    gap: 12px;
+    background: white;
+    padding: 16px;
+    border-top: 1px solid lightgrey;
+}
+
+/* ============================== section-ticket-pricing ============================== */
+.attraction-detail .main-section-ticket-pricing {
+    gap: 24px;
+    padding: 24px;
+    border: 1px solid lightgrey;
+    border-radius: 12px;
+    color: var(--color-dark)
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section {
+    gap: 14px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .dates-box {
+    gap: 10px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .dates-box .date-item {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 6px;
+    padding: 5px;
+    border: 1px solid lightgrey;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: none;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .dates-box .date-item:hover {
+    border-color: var(--color-blue);
+    background: var(--color-extra-light-blue);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .dates-box .date-item.active {
+    border-color: var(--color-blue);
+    background: var(--color-extra-light-blue);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .dates-box .date-item .date-day {
+    font-size: var(--font-size-l);
+    font-weight: bold;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .date-picker-box {
+    align-items: center;
+    gap: 10px;
+    font-size: var(--font-size-m);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .date-picker-box input {
+    padding: 9px 12px;
+    border: 1px solid lightgrey;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-date-section .date-picker-box input:focus {
+    outline: 1px solid var(--color-blue);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-time-section {
+    gap: 12px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-time-section .times-box {
+    display: flex;
+    gap: 10px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-time-section .time-item {
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid lightgrey;
+    border-radius: 6px;
+    background: none;
+    font-size: var(--font-size-s);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-time-section .time-item:hover,
+.attraction-detail .main-section-ticket-pricing .ticket-time-section .time-item.active {
+    border-color: var(--color-blue);
+    background: var(--color-extra-light-blue);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section {
+    gap: 12px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box {
+    gap: 12px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item {
+    align-items: center;
+    gap: 20px;
+    padding: 16px;
+    border: 1px solid lightgrey;
+    border-radius: 6px;
+    background: none;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item.active {
+    border-color: var(--color-blue);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item .ticket-info {
+    width: 100%;
+    gap: 8px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item .ticket-info .upper-title .cancel-ticket-select {
+    background: none;
+    font-size: var(--font-size-s);
+    border: none;
+    color: var(--color-blue);
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+    padding: 4px 6px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item .ticket-info .upper-title .cancel-ticket-select:hover {
+    background: var(--color-extra-light-blue);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item .ticket-info .ticket-benefits,
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item .ticket-info .ticket-benefits span {
+    gap: 8px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-type-section .tickets-box .ticket-item .ticket-info .ticket-benefits i {
+    margin-top: 3px;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-action {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-action button {
+    align-self: flex-end;
+    font-size: var(--font-size-m);
+    background: none;
+    padding: 8px 12px;
+    border: 1px solid var(--color-blue);
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+    color: var(--color-blue);
+    cursor: pointer;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-action .select-ticket-btn:hover {
+    background: var(--color-extra-light-blue);
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-action .continue-payment-btn {
+    border: none;
+    background: var(--color-blue);
+    color: white;
+}
+
+.attraction-detail .main-section-ticket-pricing .ticket-booking-section {
+    gap: 16px;
+    padding: 16px;
+    margin-top: 12px;
+    border-top: 1px solid lightgrey;
+}
+
+.attraction-detail .main-section-ticket-pricing .passenger-item {
+    align-items: center;
+}
+
+.attraction-detail .main-section-ticket-pricing .passenger-item label {
+    margin: 0;
+    font-size: var(--font-size-s);
+    color: var(--color-dark);
+}
+
+.attraction-detail .main-section-ticket-pricing .passenger-item p {
+    margin: 5px 0 10px;
+    font-size: var(--font-size-extra-s);
+    color: gray;
+}
+
+.attraction-detail .main-section-ticket-pricing .passenger-item .counter {
+    align-items: center;
+    gap: 10px;
+}
+
+.attraction-detail .main-section-ticket-pricing .passenger-item .counter button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: white;
+    color: var(--color-dark);
+    font-size: var(--font-size-l);
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+}
+
+.attraction-detail .main-section-ticket-pricing .passenger-item .counter button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.attraction-detail .main-section-ticket-pricing .passenger-item .counter span {
+    color: var(--color-dark);
+    text-align: center;
+    font-size: var(--font-size-s);
+}

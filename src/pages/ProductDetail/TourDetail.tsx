@@ -8,32 +8,10 @@ import ListProductReviews from "../../components/ListProductReviews.tsx";
 import {useWishlist} from "../../api/Wishlist.ts";
 import LoginPopup from "../../components/LoginPopup.tsx";
 
-import type Review from "../../type/Review.tsx";
-import type Schedule from "../../type/Schedule.tsx";
+import type {Tour} from "../../type/Tour.tsx";
 
 interface TourDetailProps {
-    product: {
-        id: number;
-        product_type: string;
-        name: string;
-        image: string;
-        images: string[];
-        place: string;
-        departure_place: string;
-        tour_type: string;
-        duration: string;
-        departure_date: string[];
-        price: number;
-        reviewPoints: number;
-        reviewNumbers: number;
-        reviews: Review[];
-        description: string;
-        schedule: Schedule[];
-        included: string[];
-        excluded: string[];
-        max_guests: number;
-        status: string;
-    };
+    product: Tour;
 }
 
 export default function TourDetail({product}: TourDetailProps) {

@@ -118,31 +118,32 @@
 }
 
 .product-detail-main .section-overview .review-box .review-points-box .flex.vertical {
-    gap: 6px;
+    gap: 0;
     justify-content: right;
     text-align: right;
 }
 
 .product-detail-main .section-overview .review-box .review-points-box .review-text {
-    font-size: 18px;
+    font-size: var(--font-size-m);
     color: var(--color-dark);
+    font-weight: bold;
 }
 
 .product-detail-main .section-overview .review-box .review-points-box .review-numbers {
     font-size: var(--font-size-s);
-    color: gray;
+    color: var(--color-light-blue);
 }
 
 .product-detail-main .section-overview .review-box .review-points-box .review-points {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 50px;
-    height: 50px;
-    border-radius: 8px;
-    background: var(--color-blue);
+    width: 40px;
+    height: 40px;
+    border-radius: 6px 6px 6px 0;
+    background: var(--color-blue-dark);
     color: white;
-    font-size: var(--font-size-xl);
+    font-size: var(--font-size-l);
 }
 
 .product-detail-main .section-overview .review-box .review-comments-box {

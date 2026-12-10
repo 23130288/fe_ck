@@ -28,13 +28,13 @@
 
 .product-review .user-box .rating {
     display: flex;
-    border-radius: 6px;
+    border-radius: 4px 4px 4px 0;
     padding: 6px;
     width: 24px;
     height: 24px;
     justify-content: center;
     align-items: center;
-    background: var(--color-blue);
+    background: var(--color-blue-dark);
     color: white;
 }
 
