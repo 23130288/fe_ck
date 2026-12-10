@@ -9,6 +9,8 @@ import Ct_OrderPage from "../pages/Ct_Order.tsx";
 import {User} from '../pages/User.tsx'
 
 import Login from "../pages/login.tsx";
+import ConfirmCode from "../pages/confirmcode.tsx";
+import ChangePassword from "../pages/changepassword.tsx";
 import Register from "../pages/register.tsx";
 import Wallet from "../pages/Wallet.tsx";
 
@@ -124,6 +126,14 @@ export const router = createBrowserRouter([
             {
                 path: 'login',
                 element: <Login/>
+            },
+            {
+                path: 'confirm-code',
+                element: <ConfirmCode/>
+            },
+            {
+                path: 'change-password',
+                element: <ChangePassword/>
             },
             {
                 path: 'register',

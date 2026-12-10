@@ -61,15 +61,18 @@ export default function Login({onSuccess}: LoginProps) {
                     required
                 />
 
-                <label className="login-remember" htmlFor="login-remember">
-                    <input
-                        id="login-remember"
-                        type="checkbox"
-                        checked={rememberMe}
-                        onChange={e => setRememberMe(e.target.checked)}
-                    />
-                    <span>Duy trì đăng nhập</span>
-                </label>
+                <div className="login-options">
+                    <label className="login-remember" htmlFor="login-remember">
+                        <input
+                            id="login-remember"
+                            type="checkbox"
+                            checked={rememberMe}
+                            onChange={e => setRememberMe(e.target.checked)}
+                        />
+                        <span>Duy trì đăng nhập</span>
+                    </label>
+                    <Link className="login-forgot-password" to="/confirm-code">Quên mật khẩu?</Link>
+                </div>
 
                 {error && <p className="login-card-error" role="alert">{error}</p>}
 
