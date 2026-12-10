@@ -1,9 +1,16 @@
 import "../css/ct_Order.css";
-import { useLocation } from "react-router";
+
+import {useLocation} from "react-router";
+import {useEffect, useState} from "react";
+
+import {onAuthStateChanged} from "firebase/auth";
+import {doc, getDoc} from "firebase/firestore";
+import {auth, db} from "../firebase";
 
 import FlightOrder from "../components/order/FlightOrder";
 import TourOrder from "../components/order/TourOrder";
 import HotelOrder from "../components/order/HotelOrder";
+import AttractionOrder from "../components/order/AttractionOrder";
 
 export type BookingState =
     | {
@@ -38,6 +45,17 @@ export type BookingState =
     checkIn?: string;
     checkOut?: string;
     rooms?: number;
+} | {
+    type: "attraction";
+    product: any;
+    ticket: any;
+    selectedDate: string;
+    selectedTime?: string;
+    passengers: {
+        adults: number;
+        teens: number;
+        kids: number;
+    };
 };
 
 export type User = {
@@ -67,17 +85,74 @@ export const formatPrice = (value: number) =>
 export default function Ct_OrderPage() {
     const location = useLocation();
     const booking = location.state as BookingState | null;
-    const storedUser = sessionStorage.getItem("userInfo");
-    const user: User | null = storedUser ? JSON.parse(storedUser) : null;
-    if (!user) {
+
+    const [user, setUser] = useState<User | null>(null);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        let active = true;
+        let requestId = 0;
+
+        const unsubscribe = onAuthStateChanged(
+            auth,
+            currentUser => {
+                const currentRequestId = ++requestId;
+                setUser(null);
+                setError("");
+
+                if (!currentUser) return;
+
+                void getDoc(doc(db, "users", currentUser.uid))
+                    .then(userSnapshot => {
+                        if (!active || currentRequestId !== requestId) return;
+
+                        if (!userSnapshot.exists()) {
+                            setError("Không có hồ sơ người dùng");
+                            return;
+                        }
+
+                        setUser({
+                            ...userSnapshot.data() as User,
+                            email: currentUser.email ?? ""
+                        });
+                    })
+                    .catch(profileError => {
+                        if (!active || currentRequestId !== requestId) return;
+                        setError(profileError instanceof Error
+                            ? profileError.message
+                            : "Không thể tải hồ sơ người dùng"
+                        );
+                    });
+            },
+            authError => {
+                if (!active) return;
+                setError(authError.message);
+            }
+        );
+
+        return () => {
+            active = false;
+            unsubscribe();
+        };
+    }, []);
+
+    if (error) {
         return (
             <div className="container">
-                <h2>Vui lòng đăng nhập để tiếp tục đặt hàng.</h2>
+                <h2>{error}</h2>
             </div>
         );
     }
 
-    if (!booking || (booking.type === "flight" ? !booking.flight || !booking.selectedFare : !booking.product)) {
+    if (!user) {
+        return (
+            <div className="container">
+                <h2>Đang tải thông tin người dùng...</h2>
+            </div>
+        );
+    }
+
+    if (!booking || (booking.type === "flight" ? !booking.flight || !booking.selectedFare : booking.type === "attraction" ? !booking.product || !booking.ticket : !booking.product)) {
         return (
             <div className="container">
                 <h2>Không tìm thấy thông tin đặt hàng.</h2>
@@ -110,6 +185,13 @@ export default function Ct_OrderPage() {
         case "hotel":
             total = Number(booking.totalPrice) || 0;
             break;
+
+        case "attraction": {
+            const passengers = booking.passengers;
+            const passengerCount = passengers.adults + passengers.teens + passengers.kids;
+            total = (Number(booking.ticket.price) || 0) * passengerCount;
+            break;
+        }
     }
 
     return (
@@ -151,6 +233,10 @@ export default function Ct_OrderPage() {
                                 return (
                                     <HotelOrder booking={booking} formatPrice={formatPrice}/>
                                 );
+                            case "attraction":
+                                return (
+                                    <AttractionOrder booking={booking} formatPrice={formatPrice}/>
+                                );
                         }
                     })()}
                 </div>
@@ -176,39 +262,39 @@ export default function Ct_OrderPage() {
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Họ và tên đệm <span className="required">*</span></label>
-                                    <input type="text" defaultValue={lastName} required />
+                                    <input type="text" defaultValue={lastName} required/>
                                 </div>
                                 <div className="form_group">
                                     <label>Tên <span className="required">*</span></label>
-                                    <input type="text" defaultValue={firstName} required />
+                                    <input type="text" defaultValue={firstName} required/>
                                 </div>
                             </div>
 
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Email <span className="required">*</span></label>
-                                    <input type="email" defaultValue={user.email} required />
+                                    <input type="email" defaultValue={user.email} required/>
                                 </div>
                                 <div className="form_group">
                                     <label>Số điện thoại <span className="required">*</span></label>
-                                    <input type="tel" defaultValue={user.phone} required />
+                                    <input type="tel" defaultValue={user.phone} required/>
                                 </div>
                             </div>
 
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Địa chỉ <span className="required">*</span></label>
-                                    <input type="text" defaultValue={user.address} required />
+                                    <input type="text" defaultValue={user.address} required/>
                                 </div>
                                 <div className="form_group">
                                     <label>Quốc tịch</label>
-                                    <input type="text" defaultValue={user.nationality} />
+                                    <input type="text" defaultValue={user.nationality}/>
                                 </div>
                             </div>
 
                             <div className="form_group">
                                 <label>Yêu cầu đặc biệt (không bắt buộc)</label>
-                                <textarea rows={4} placeholder="Nhập yêu cầu của bạn tại đây..." />
+                                <textarea rows={4} placeholder="Nhập yêu cầu của bạn tại đây..."/>
                             </div>
 
                             <div className="form_group">
