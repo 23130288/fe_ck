@@ -1,6 +1,6 @@
 import "../../css/components/FlightRoute.css";
 
-import type {Flight} from "../../store/slice/ProductSlice.ts";
+import type {Flight} from "../../type/Flight";
 
 export interface FlightRouteProps {
     departure: Flight["departure"];

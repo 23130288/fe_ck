@@ -6,8 +6,7 @@ import "../../css/components/FlightItem.css";
 import FlightRoute from "./FlightRoute.tsx";
 import FlightRouteDetail from "./FlightRouteDetail.tsx";
 
-import type {Flight} from "../../store/slice/ProductSlice.ts";
-import type FareOption from "../../type/FareOption.tsx";
+import type {Flight, FareOption} from "../../type/Flight.tsx";
 
 interface FlightItemProps {
     flight: Flight;

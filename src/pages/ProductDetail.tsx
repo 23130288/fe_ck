@@ -5,6 +5,7 @@ import "../css/ProductDetail.css";
 
 import TourDetail from "./ProductDetail/TourDetail.tsx";
 import HotelDetail from "./ProductDetail/HotelDetail.tsx";
+import AttractionDetail from "./ProductDetail/AttractionDetail.tsx";
 
 import type {RootState} from "../store/store.ts";
 
@@ -36,6 +37,7 @@ export default function ProductDetail() {
         <div className="container">
             {type === "tour" && <TourDetail product={product} />}
             {type === "hotel" && <HotelDetail product={product} />}
+            {type === "attraction" && <AttractionDetail product={product}/>}
         </div>
     );
 }

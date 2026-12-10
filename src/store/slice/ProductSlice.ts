@@ -1,85 +1,15 @@
 import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
 
-import type FareOption from "../../type/FareOption.tsx";
-import type {AirportInfo, FlightSegment} from "../../type/Flight.tsx";
-
-export interface Tour {
-    id: number;
-    product_type: "tour";
-    name: string;
-    image: string;
-    images: string[];
-    place: string;
-    departure_place: string;
-    tour_type: "domestic" | "international";
-    duration: string;
-    departure_date: string[];
-    price: number;
-    reviewPoints: number;
-    reviewNumbers: number;
-    reviews: object[];
-    description: string;
-    schedule: object[];
-    included: string[];
-    excluded: string[];
-    max_guests: number;
-    status: string;
-}
-
-export interface Hotel {
-    id: number;
-    product_type: "hotel";
-    name: string;
-    image: string;
-    images: string[];
-    place: string;
-    city: string;
-    country: string;
-    hotel_type: "hotel" | "resort" | "homestay" | "villa";
-    star_rating: number;
-    price: number;
-    reviewPoints: number;
-    reviewNumbers: number;
-    description: string;
-    amenities: string[];
-    room_types: object[];
-    check_in: string;
-    check_out: string;
-    status: string;
-}
-
-export interface Flight {
-    id: number;
-    product_type: "flight";
-    trip_type: "one_way" | "round_trip";
-    flight_type: "domestic" | "international";
-
-    airline: string;
-    airline_logo: string;
-    flight_number: string;
-
-    departure: AirportInfo;
-    arrival: AirportInfo;
-    duration: string;
-    stops: number;
-    segments?: FlightSegment[];
-
-    return_departure?: AirportInfo;
-    return_arrival?: AirportInfo;
-    return_duration?: string;
-    return_stops?: number;
-    return_segments?: FlightSegment[];
-
-    price: number;
-    seats_available: number;
-    fare_options: FareOption[];
-}
+import type {Tour} from "../../type/Tour.tsx";
+import type {Hotel} from "../../type/Hotel.tsx";
+import type {Flight} from "../../type/Flight.tsx";
+import type {Attraction} from "../../type/Attraction.tsx";
 
 interface ProductState {
     tours: Tour[];
     flights: Flight[];
     hotels: Hotel[];
-    attractions: Tour[];
+    attractions: Attraction[];
     aDayTours: Tour[];
 }
 
@@ -107,7 +37,7 @@ const productSlice = createSlice({
             state.hotels = action.payload;
         },
 
-        loadAttractions: (state, action: PayloadAction<Tour[]>) => {
+        loadAttractions: (state, action: PayloadAction<Attraction[]>) => {
             state.attractions = action.payload;
         },
 

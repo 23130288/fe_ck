@@ -19,7 +19,10 @@ import ErrorPage from "./ErrorPage.tsx";
 
 import {store} from "../store/store.ts";
 
-import type {Tour, Hotel, Flight} from "../store/slice/ProductSlice.ts";
+import type {Tour} from "../type/Tour.tsx";
+import type {Hotel} from "../type/Hotel.tsx";
+import type {Flight} from "../type/Flight.tsx";
+import type {Attraction} from "../type/Attraction.tsx";
 import type Review from "../type/Review";
 
 import {loadTours, loadFlights, loadHotels, loadAttractions, loadADayTours} from "../store/slice/ProductSlice.ts";
@@ -29,15 +32,16 @@ import {loadOrders} from "../store/slice/OrderSlice";
 
 const productLoader = async () => {
     try {
-        const [tours, flights, hotels] = await Promise.all([
+        const [tours, flights, hotels, attractions] = await Promise.all([
             getProductsWithReviews("tours"),
             getProductsWithReviews("flights"),
-            getProductsWithReviews("hotels")
+            getProductsWithReviews("hotels"),
+            getProductsWithReviews("attractions")
         ]);
         store.dispatch(loadTours(tours as Tour[]));
         store.dispatch(loadFlights(flights as Flight[]));
         store.dispatch(loadHotels(hotels as Hotel[]));
-        store.dispatch(loadAttractions(tours as Tour[]));
+        store.dispatch(loadAttractions(attractions as Attraction[]));
         store.dispatch(loadADayTours(tours as Tour[]));
         return true;
     } catch (error) {
@@ -46,7 +50,7 @@ const productLoader = async () => {
     }
 };
 
-const getProductsWithReviews = async (type: "tours" | "hotels" | "flights") => {
+const getProductsWithReviews = async (type: "tours" | "hotels" | "flights" | "attractions") => {
     const productQuery = await getDocs(collection(db, "products", "catalog", type));
     const reviewQuery = await getDocs(collection(db, "reviews", "catalog", type));
     const reviews: Review[] = [];
@@ -66,6 +70,14 @@ const getProductsWithReviews = async (type: "tours" | "hotels" | "flights") => {
         const products: Hotel[] = [];
         for (const document of productQuery.docs) {
             const product = {...document.data(), id: Number(document.id), reviews: reviews} as unknown as Hotel;
+            products.push(product);
+        }
+        return products;
+    }
+    if (type === "attractions") {
+        const products: Attraction[] = [];
+        for (const document of productQuery.docs) {
+            const product = {...document.data(), id: Number(document.id), reviews: reviews} as unknown as Attraction;
             products.push(product);
         }
         return products;

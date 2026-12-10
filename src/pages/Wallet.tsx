@@ -5,7 +5,7 @@ import Voucher from "../components/Voucher.tsx";
 export default function Wallet() {
 
     return (<>
-        <div className="wallet">
+        <div className="wallet container">
             <div className="wallet-header">
                 <div className="wallet-info">
                     <h2>Số dư Ví</h2>

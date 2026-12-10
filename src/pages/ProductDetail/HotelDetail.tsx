@@ -5,41 +5,12 @@ import "../../css/ProductDetail/HotelDetail.css";
 
 import ListProductReviews from "../../components/ListProductReviews.tsx";
 import ProductReview from "../../components/ProductReview.tsx";
-import type Review from "../../type/Review.tsx";
+import type {Hotel} from "../../type/Hotel.tsx";
 import {useWishlist} from "../../api/Wishlist.ts";
 import LoginPopup from "../../components/LoginPopup.tsx";
 
 interface HotelDetailProps {
-    product: {
-        id: number;
-        product_type: string;
-        name: string;
-        image: string;
-        images: string[];
-        place: string;
-        city: string;
-        country: string;
-        hotel_type: string;
-        star_rating: number;
-        price: number;
-        reviewPoints: number;
-        reviewNumbers: number;
-        reviews: Review[];
-        description: string;
-        amenities: string[];
-        room_types: {
-            id: number;
-            name: string;
-            image: string;
-            price: number;
-            capacity: number;
-            quantity: number;
-            description: string;
-        }[];
-        check_in: string;
-        check_out: string;
-        status: string;
-    };
+    product: Hotel;
 }
 
 export default function HotelDetail({product}: HotelDetailProps) {
