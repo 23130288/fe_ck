@@ -3,7 +3,11 @@ import "../../css/components/search/SearchBar.css"
 import PassangerNumber from "../PassangerNumber.tsx";
 import DatePicker from "../DatePicker.tsx";
 
-export default function SearchBarHotel() {
+interface SearchBarHotelProps {
+    onSearch?: () => void
+}
+
+export default function SearchBarHotel({onSearch}: SearchBarHotelProps) {
 
     return (<>
         <div className="search-box">
@@ -20,7 +24,7 @@ export default function SearchBarHotel() {
                                 console.log("Ngày đi:", date);
                             }}/>
                 <PassangerNumber/>
-                <button className="search-button">Tìm kiếm</button>
+                <button className="search-button" type="button" onClick={onSearch}>Tìm kiếm</button>
             </div>
         </div>
     </>);

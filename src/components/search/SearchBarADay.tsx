@@ -1,6 +1,10 @@
 import "../../css/components/search/SearchBar.css"
 
-export default function SearchBarADay() {
+interface SearchBarADayProps {
+    onSearch: () => void;
+}
+
+export default function SearchBarADay({onSearch}: SearchBarADayProps) {
     return (<>
         <div className="search-box">
             <div className="search-filters-box">
@@ -11,7 +15,7 @@ export default function SearchBarADay() {
                         <input type="text" placeholder="Bạn muốn đi đâu?"/>
                     </div>
                 </div>
-                <button className="search-button">Tìm kiếm</button>
+                <button className="search-button" type="button" onClick={onSearch}>Tìm kiếm</button>
             </div>
         </div>
     </>);

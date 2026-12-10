@@ -12,9 +12,10 @@ interface ListProductsProps {
     end?: number;
     tourType?: string;
     pagination?: boolean;
+    sliding?: boolean;
 }
 
-export default function ListProducts({type, start, end, tourType, pagination}: ListProductsProps) {
+export default function ListProducts({type, start, end, tourType, pagination, sliding}: ListProductsProps) {
     const tours = useSelector((state: RootState) => state.products.tours);
     let products = useSelector((state: RootState) => {
         switch (type) {
@@ -45,13 +46,31 @@ export default function ListProducts({type, start, end, tourType, pagination}: L
         end = start + itemsPerPage;
     }
 
+    const [startIndex, setStartIndex] = useState(0);
+    const visibleItems = 4;
+    const maxStart = Math.max(0, products.length - visibleItems);
+
+    let displayedProducts;
+    if (sliding)
+        displayedProducts = products.slice(startIndex, startIndex + visibleItems);
+    else
+        displayedProducts = products.slice(start, end);
+
     return (<>
         <div className="list-products">
-            {products.slice(start, end).map((product: any) => (
+            {displayedProducts.map((product: any) => (
                 <ProductItem key={`${type}-${product.id}`} product={product} type={type}/>
             ))}
             {products.length === 0 && (
                 <p>Hiện chưa có sản phẩm nào.</p>
+            )}
+            {sliding && (
+                <div className="left-right-buttons flex horizontal space-between">
+                    <button className="go-left-btn" onClick={() => setStartIndex(prev => Math.max(0, prev - 1))}
+                            disabled={startIndex === 0}><i className="fa-solid fa-chevron-left"></i></button>
+                    <button className="go-right-btn" onClick={() => setStartIndex(prev => Math.min(maxStart, prev + 1))}
+                            disabled={startIndex >= maxStart}><i className="fa-solid fa-chevron-right"></i></button>
+                </div>
             )}
         </div>
         {pagination && (

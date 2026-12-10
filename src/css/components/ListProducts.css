@@ -1,4 +1,5 @@
 .list-products {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
@@ -7,4 +8,44 @@
 
 .list-products.list-flights {
     grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.list-products .left-right-buttons {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    align-items: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.list-products .left-right-buttons button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: var(--color-dark);
+    font-size: var(--font-size-s);
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: var(--box-shadow);
+}
+
+.list-products .left-right-buttons button:hover {
+    background: var(--color-grayish);
+}
+
+.list-products .left-right-buttons button:disabled {
+    visibility: hidden;
+}
+
+.list-products .left-right-buttons .go-left-btn {
+    transform: translateX(-50%);
+}
+
+.list-products .left-right-buttons .go-right-btn {
+    transform: translateX(50%);
 }
