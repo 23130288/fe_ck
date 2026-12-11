@@ -1,4 +1,5 @@
 import {Link, useLocation, useSearchParams} from "react-router-dom";
+import {useState} from "react";
 import "../css/components/Voucher.css";
 
 type VoucherStatus = "available" | "used" | "expired";
@@ -20,6 +21,9 @@ export default function Voucher() {
     const location = useLocation();
     const [searchParams] = useSearchParams();
     const subType = searchParams.get("subtype") || "all_voucher";
+    const [pageState, setPageState] = useState({subType, page: 1});
+    const currentPage = pageState.subType === subType ? pageState.page : 1;
+    const itemsPerPage = 5;
     const filterPath = (filter: string) => location.pathname === "/wallet"
         ? `/wallet?subtype=${filter}`
         : `/user?type=voucher&subtype=${filter}`;
@@ -84,6 +88,11 @@ export default function Voucher() {
 
         return true;
     });
+    const totalPages = Math.ceil(filteredVouchers.length / itemsPerPage);
+    const paginatedVouchers = filteredVouchers.slice(
+        (currentPage - 1) * itemsPerPage,
+        currentPage * itemsPerPage
+    );
 
     return (
         <>
@@ -106,7 +115,7 @@ export default function Voucher() {
             </div>
 
             <div className="user-voucher-list">
-                {filteredVouchers.map(item => {
+                {paginatedVouchers.map(item => {
                     const status = item.status;
                     return (
                         <article className={`voucher-card voucher-card--${status}`} key={item.id}>
@@ -132,6 +141,25 @@ export default function Voucher() {
                         </article>
                     );
                 })}
+                {totalPages > 1 && (
+                    <nav className="voucher-pagination" aria-label="Phân trang voucher">
+                        <button
+                            type="button"
+                            disabled={currentPage === 1}
+                            onClick={() => setPageState({subType, page: currentPage - 1})}
+                        >
+                            Trang trước
+                        </button>
+                        <span>Trang {currentPage} / {totalPages}</span>
+                        <button
+                            type="button"
+                            disabled={currentPage === totalPages}
+                            onClick={() => setPageState({subType, page: currentPage + 1})}
+                        >
+                            Trang sau
+                        </button>
+                    </nav>
+                )}
             </div>
         </>
     );
