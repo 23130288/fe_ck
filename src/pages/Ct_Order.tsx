@@ -1,7 +1,8 @@
 import "../css/ct_Order.css";
 
-import {useLocation} from "react-router";
+import {useLocation, useNavigate} from "react-router";
 import {useEffect, useState} from "react";
+import type {FormEvent} from "react";
 
 import {onAuthStateChanged} from "firebase/auth";
 import {doc, getDoc} from "firebase/firestore";
@@ -84,6 +85,8 @@ export const formatPrice = (value: number) =>
 
 export default function Ct_OrderPage() {
     const location = useLocation();
+    const navigate = useNavigate();
+
     const booking = location.state as BookingState | null;
 
     const [user, setUser] = useState<User | null>(null);
@@ -194,6 +197,29 @@ export default function Ct_OrderPage() {
         }
     }
 
+    const handleContinue = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const formData = new FormData(e.currentTarget);
+
+        navigate("/payment-success", {
+            state: {
+                booking,
+                user,
+                total,
+                customer: {
+                    lastName: formData.get("lastName"),
+                    firstName: formData.get("firstName"),
+                    email: formData.get("email"),
+                    phone: formData.get("phone"),
+                    address: formData.get("address"),
+                    nationality: formData.get("nationality"),
+                    specialRequest: formData.get("specialRequest")
+                }
+            }
+        });
+    };
+
     return (
         <div className="container">
             <div className="steps">
@@ -258,43 +284,44 @@ export default function Ct_OrderPage() {
                     <div className="right_block">
                         <h2>Nhập thông tin chi tiết của bạn</h2>
 
-                        <div className="guest_form">
+                        <form className="guest_form" onSubmit={handleContinue}>
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Họ và tên đệm <span className="required">*</span></label>
-                                    <input type="text" defaultValue={lastName} required/>
+                                    <input type="text" name="lastName" defaultValue={lastName} required/>
                                 </div>
                                 <div className="form_group">
                                     <label>Tên <span className="required">*</span></label>
-                                    <input type="text" defaultValue={firstName} required/>
+                                    <input type="text" name="firstName" defaultValue={firstName} required/>
                                 </div>
                             </div>
 
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Email <span className="required">*</span></label>
-                                    <input type="email" defaultValue={user.email} required/>
+                                    <input type="email" name="email" defaultValue={user.email} required/>
                                 </div>
+
                                 <div className="form_group">
                                     <label>Số điện thoại <span className="required">*</span></label>
-                                    <input type="tel" defaultValue={user.phone} required/>
+                                    <input type="tel" name="phone" defaultValue={user.phone} required/>
                                 </div>
                             </div>
 
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Địa chỉ <span className="required">*</span></label>
-                                    <input type="text" defaultValue={user.address} required/>
+                                    <input type="text" name="address" defaultValue={user.address} required/>
                                 </div>
                                 <div className="form_group">
                                     <label>Quốc tịch</label>
-                                    <input type="text" defaultValue={user.nationality}/>
+                                    <input type="text" name="nationality" defaultValue={user.nationality}/>
                                 </div>
                             </div>
 
                             <div className="form_group">
                                 <label>Yêu cầu đặc biệt (không bắt buộc)</label>
-                                <textarea rows={4} placeholder="Nhập yêu cầu của bạn tại đây..."/>
+                                <textarea name="specialRequest" rows={4} placeholder="Nhập yêu cầu của bạn tại đây..."/>
                             </div>
 
                             <div className="form_group">
@@ -303,10 +330,10 @@ export default function Ct_OrderPage() {
                                         <span>Tổng thanh toán</span>
                                         <p>{formatPrice(total)}</p>
                                     </div>
-                                    <button type="button">Tiếp tục</button>
+                                    <button type="submit">Tiếp tục</button>
                                 </div>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
