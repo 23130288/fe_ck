@@ -29,6 +29,9 @@ import {loadTours, loadFlights, loadHotels, loadAttractions, loadADayTours} from
 
 import type Order from "../type/Order";
 import {loadOrders} from "../store/slice/OrderSlice";
+import MapPage from "../pages/MapPage.tsx";
+
+import {markerLoader} from "../api/MarkerService.tsx";
 
 const productLoader = async () => {
     try {
@@ -119,7 +122,8 @@ export const router = createBrowserRouter([
             },
             {
                 path: "search",
-                element: <SearchPage/>
+                element: <SearchPage/>,
+                loader: productLoader
             },
             {
                 path: 'product-detail/:type/:id',
@@ -157,4 +161,10 @@ export const router = createBrowserRouter([
             }
         ]
     },
+    {
+        path: "/map",
+        element: <MapPage />,
+        errorElement: <ErrorPage />,
+        loader: markerLoader
+    }
 ])
