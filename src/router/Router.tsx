@@ -6,6 +6,7 @@ import MainPage from "../pages/MainPage.tsx";
 import SearchPage from "../pages/SearchPage.tsx";
 import ProductDetail from "../pages/ProductDetail.tsx";
 import Ct_OrderPage from "../pages/Ct_Order.tsx";
+import PaymentSuccess  from "../pages/PaymentSuccess.tsx";
 import {User} from '../pages/User.tsx'
 
 import Login from "../pages/login.tsx";
@@ -133,6 +134,10 @@ export const router = createBrowserRouter([
             {
                 path: "ct_orderPage",
                 element: <Ct_OrderPage/>
+            },
+            {
+                path: "payment-success",
+                element: <PaymentSuccess />
             },
             {
                 path: "user",
