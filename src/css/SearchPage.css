@@ -6,3 +6,102 @@
     grid-template-columns: 0.4fr 1fr;
     gap: 15px;
 }
+
+.search-box-startup h1 {
+    font-size: var(--font-size-xl);
+    margin-bottom: 5px;
+}
+
+.search-box-startup .not-searched section > span {
+    color: gray;
+    font-size: var(--font-size-m);
+}
+
+/* ==================================================================================== */
+/* ================================== section-flight ================================== */
+/* ==================================================================================== */
+.search-box-startup .section-flight .section-explore-map {
+    width: 100%;
+    margin: 40px 0;
+}
+
+.search-box-startup .section-flight .section-explore-map .map {
+    margin-top: 20px;
+    position: relative;
+    width: 100%;
+    height: 300px;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--box-shadow);
+}
+
+.search-box-startup .section-flight .section-explore-map .map::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.search-box-startup .section-flight .section-explore-map .map button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    color: var(--color-white);
+    background: var(--color-blue);
+    font-size: var(--font-size-m);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box-startup .section-flight .section-explore-map .map img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-box-startup .section-flight .section-explore-country {
+    margin: 40px 0;
+}
+
+.search-box-startup .section-flight .section-explore-country .list-countries {
+    margin-top: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.search-box-startup .section-flight .section-explore-country .list-countries .country-card {
+    position: relative;
+    height: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.search-box-startup .section-flight .section-explore-country .list-countries .country-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-box-startup .section-flight .section-explore-country .list-countries .country-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 65%);
+}
+
+.search-box-startup .section-flight .section-explore-country .list-countries .country-card span {
+    position: absolute;
+    z-index: 1;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    font-size: var(--font-size-l);
+    font-weight: bold;
+}

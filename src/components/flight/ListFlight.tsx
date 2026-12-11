@@ -10,13 +10,14 @@ import type {RootState} from "../../store/store.ts";
 import Pagination from "../Pagination.tsx";
 
 interface ListFlightsProps {
-    start?: number;
-    end?: number;
-    flightType?: string;
-    tripType?: string;
+    start?: number,
+    end?: number,
+    flightType?: string,
+    tripType?: string,
+    airport?: string
 }
 
-export default function ListFlights({start, end, flightType, tripType}: ListFlightsProps) {
+export default function ListFlights({start, end, flightType, tripType, airport}: ListFlightsProps) {
     let flights = useSelector((state: RootState) => state.products.flights);
     if (flights.length > 0 && flightType) {
         flights = flights.filter(flight => flight.flight_type === flightType);
@@ -24,6 +25,9 @@ export default function ListFlights({start, end, flightType, tripType}: ListFlig
     let filteredFlights = flights.filter((flight) => {
         return flight.trip_type === tripType;
     });
+    if (airport) {
+        filteredFlights = filteredFlights.filter(flight => flight.arrival.airport_code === airport);
+    }
 
     // paging thingy
     const [currentPage, setCurrentPage] = useState(1);
