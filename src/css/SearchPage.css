@@ -17,14 +17,78 @@
     font-size: var(--font-size-m);
 }
 
-/* ==================================================================================== */
-/* ================================== section-flight ================================== */
-/* ==================================================================================== */
-.search-box-startup .section-flight .section-explore-map {
+.search-box-startup .not-searched section {
     width: 100%;
     margin: 40px 0;
 }
 
+.search-box-startup .not-searched section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ==================================================================================== */
+/* =================================== section-tour =================================== */
+/* ==================================================================================== */
+.search-box-startup .section-tour .section-more-destinations .filter-zones {
+    gap: 0;
+    margin-top: 20px;
+    border-bottom: 1px solid lightgrey;
+}
+
+.search-box-startup .section-tour .section-more-destinations .filter-zones span {
+    padding: 10px 20px;
+    color: var(--color-dark);
+}
+
+.search-box-startup .section-tour .section-more-destinations .filter-zones span:hover {
+    background: var(--color-grayish);
+}
+
+.search-box-startup .section-tour .section-more-destinations .filter-zones span.active {
+    border-bottom: 1px solid var(--color-blue);
+    color: var(--color-blue);
+}
+
+.search-box-startup .section-tour .list-locations {
+    margin-top: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.search-box-startup .section-tour .section-more-destinations .list-locations {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.search-box-startup .section-tour .list-locations .location-card {
+    position: relative;
+    height: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.search-box-startup .section-tour .list-locations .location-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 65%);
+}
+
+.search-box-startup .section-tour .list-locations .location-card span {
+    position: absolute;
+    z-index: 1;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    font-size: var(--font-size-l);
+}
+
+/* ==================================================================================== */
+/* ================================== section-flight ================================== */
+/* ==================================================================================== */
 .search-box-startup .section-flight .section-explore-map .map {
     margin-top: 20px;
     position: relative;
@@ -57,12 +121,6 @@
     font-size: var(--font-size-m);
     font-weight: bold;
     cursor: pointer;
-}
-
-.search-box-startup .section-flight .section-explore-map .map img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
 }
 
 .search-box-startup .section-flight .section-explore-country {
