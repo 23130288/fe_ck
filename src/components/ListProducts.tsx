@@ -7,15 +7,21 @@ import {useSelector} from "react-redux";
 import type {RootState} from "../store/store.ts";
 
 interface ListProductsProps {
-    type: string;
-    start?: number;
-    end?: number;
-    tourType?: string;
-    pagination?: boolean;
-    sliding?: boolean;
+    type: string,
+    start?: number,
+    end?: number,
+    tourType?: string,
+    pagination?: boolean,
+    sliding?: boolean,
+    location?: string,
+    country?: string
 }
 
-export default function ListProducts({type, start, end, tourType, pagination, sliding}: ListProductsProps) {
+export default function ListProducts({
+                                         type, start, end, tourType,
+                                         pagination, sliding,
+                                         location, country
+                                     }: ListProductsProps) {
     const tours = useSelector((state: RootState) => state.products.tours);
     let products = useSelector((state: RootState) => {
         switch (type) {
@@ -35,6 +41,13 @@ export default function ListProducts({type, start, end, tourType, pagination, sl
     });
     if (type === "tour" && tourType) {
         products = tours.filter(product => product.tour_type === tourType);
+    }
+    if (type === "tour" && location) {
+        products = tours.filter((product: any) => product.place.toLowerCase().includes(location.toLowerCase()));
+    }
+    if (type === "tour" && country) {
+        products = tours.filter((product: any) => product.place.toLowerCase().includes(country.toLowerCase())
+            || product.name.toLowerCase().includes(country.toLowerCase()));
     }
 
     // paging thingy

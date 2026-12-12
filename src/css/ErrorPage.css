@@ -1,3 +1,26 @@
-h1 {
-    color: var(--color-dark);
+.error-page {
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    gap: 20px;
+}
+
+.error-page .gawr-gura {
+    width: 50%;
+    height: auto;
+    object-fit: contain;
+}
+
+.error-page button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: var(--font-size-xl);
+    color: var(--color-white);
+    background: var(--color-blue);
+    cursor: pointer;
+}
+
+.error-page button:hover {
+    background: var(--color-blue-dark);
 }
