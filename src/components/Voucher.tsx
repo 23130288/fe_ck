@@ -1,20 +1,13 @@
 import {Link, useLocation, useSearchParams} from "react-router-dom";
 import {useState} from "react";
 import "../css/components/Voucher.css";
+import type VoucherType from "../type/Voucher.ts";
+import type {VoucherStatus} from "../type/Voucher.ts";
 
-type VoucherStatus = "available" | "used" | "expired";
 const statusLabels: Record<VoucherStatus, string> = {
     available: "Còn hạn",
     used: "Đã sử dụng",
     expired: "Hết hạn",
-};
-
-type UserVoucher = {
-    id: number;
-    code: string;
-    description: string;
-    expiry: string;
-    status: VoucherStatus;
 };
 
 export default function Voucher() {
@@ -28,7 +21,7 @@ export default function Voucher() {
         ? `/wallet?subtype=${filter}`
         : `/user?type=voucher&subtype=${filter}`;
 
-    const vouchers: UserVoucher[] = [
+    const vouchers: VoucherType[] = [
         {
             id: 1,
             code: "FLIGHT20",
