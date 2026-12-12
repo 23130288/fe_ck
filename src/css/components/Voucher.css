@@ -139,6 +139,30 @@
     min-width: 0;
 }
 
+.voucher-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 4px;
+    color: #536579;
+    font-size: 13px;
+}
+
+.voucher-pagination button {
+    border: 1px solid #dce5ef;
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: #fff;
+    color: #123b68;
+    cursor: pointer;
+}
+
+.voucher-pagination button:disabled {
+    color: #9aa6b2;
+    cursor: not-allowed;
+}
+
 .voucher-card--used .voucher-card__brand,
 .voucher-card--expired .voucher-card__brand {
     background: linear-gradient(145deg, #8793a1, #687687);

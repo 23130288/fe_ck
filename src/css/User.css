@@ -173,6 +173,21 @@
     background: var(--color-grayish);
 }
 
+.order-review-button {
+    display: block;
+    margin: 12px 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: var(--color-blue);
+    font-size: var(--font-size-s);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.order-review-button:hover {
+    text-decoration: underline;
+}
+
 .info span {
     color: var(--color-light-blue);
 }
