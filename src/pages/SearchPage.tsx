@@ -13,7 +13,7 @@ import Filters from "../components/Filters.tsx";
 import ListProducts from "../components/ListProducts.tsx";
 import ListFlights from "../components/flight/ListFlight.tsx";
 
-export default function SearchPage() {
+export function SearchPage() {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const type = searchParams.get("type") || "tour";
@@ -45,6 +45,30 @@ export default function SearchPage() {
             name: "Nhật Bản"
         },
     ]
+
+    const hotelTypes = [
+        {
+            id: 1,
+            name: "Khách sạn sang trọng",
+            image: "https://static-new.lhw.com/HotelImages/Final/LW2830/lw2830_68551992_960x540.jpg",
+        },
+        {
+            id: 2,
+            name: "Resort nghỉ dưỡng",
+            image: "https://www.greatsmallhotels.com/photos/110952_chen-sea-resort-%26-spa-phu-quoc_.jpg",
+        },
+        {
+            id: 3,
+            name: "Khách sạn ven biển",
+            image: "https://watercothailand.com/waterco/case-studies/pool-and-spa/Asteria%20Mui%20Ne%20Resort/image-thumb__13223__auto_e71c72d5065b98a50574675c44de6281/z5057776665127_bc22e74926939608e1429a545864c836.jpeg",
+        },
+        {
+            id: 4,
+            name: "Khách sạn giữa thiên nhiên",
+            image: "https://originalasia.nl/assets/uploads/2023/08/Topas-Ecolodge-Sapa-Rondreis-Vietnam-Vakantie-Original-Asia-Pool03.jpeg",
+        },
+    ];
+
     return (<>
         <div className="container">
             <div className="search-bar">
@@ -53,7 +77,8 @@ export default function SearchPage() {
                     <SearchBarFlight tripType={tripType} setTripType={setTripType}
                                      onSearch={() => setIsSearched(true)}/>
                 )}
-                {type === "hotel" && (<SearchBarHotel onSearch={() => setIsSearched(true)}/>)}
+                {type === "hotel" && (
+                    <SearchBarHotel onSearch={() => setIsSearched(true)}/>)}
                 {type === "attraction" && (<SearchBarAttractions onSearch={() => setIsSearched(true)}/>)}
                 {type === "a-day-tour" && (<SearchBarADay onSearch={() => setIsSearched(true)}/>)}
             </div>
@@ -96,9 +121,77 @@ export default function SearchPage() {
                         </div>
                     </section>
                 </div>)}
-                {type === "hotel" && (<>
+                {type === "hotel" && (<div className="section-flight not-searched">
 
-                </>)}
+                    <div className="hotel-page">
+                        <section className="section-trending">
+                            <h1>Điểm đến lưu trú nổi bật</h1>
+                            <span>Khám phá những thành phố có nhiều lựa chọn khách sạn hấp dẫn</span>
+
+                            <div className="list-destinations top-grid grid">
+                                <div className="destination-item">
+                                    <img
+                                        src="https://relievedgroup.com/ho-chi-minh-investigation-visual.png"
+                                        alt="Thành phố Hồ Chí Minh"
+                                    />
+                                    <h2>Thành phố Hồ Chí Minh</h2>
+                                </div>
+
+                                <div className="destination-item">
+                                    <img
+                                        src="https://quocphongthudo.com.vn/upload/2001606/20241007/21222_2043a.jpg"
+                                        alt="Hà Nội"
+                                    />
+                                    <h2>Hà Nội</h2>
+                                </div>
+                            </div>
+
+                            <div className="list-destinations down-grid grid">
+                                <div className="destination-item">
+                                    <img
+                                        src="https://statics.vinpearl.com/vung-tau-07_1685115644.jpg"
+                                        alt="Vũng Tàu"
+                                    />
+                                    <h2>Vũng Tàu</h2>
+                                </div>
+
+                                <div className="destination-item">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b"
+                                        alt="Đà Nẵng"
+                                    />
+                                    <h2>Đà Nẵng</h2>
+                                </div>
+
+                                <div className="destination-item">
+                                    <img
+                                        src="https://www.vietnamairlines.com/~/media/SEO-images/2025%20SEO/Traffic%20TV/ho-xuan-huong-da-lat/thumb-ho-xuan-huong.jpg"
+                                        alt="Đà Lạt"
+                                    />
+                                    <h2>Đà Lạt</h2>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section className="section-beaches">
+                            <h1>Khám phá khách sạn theo phong cách</h1>
+                            <span>Tìm kiếm không gian lưu trú phù hợp với kỳ nghỉ của bạn</span>
+
+                            <div className="list-beaches grid">
+                                {hotelTypes.map((hotel) => (
+                                    <div className="beach-item" key={hotel.id}>
+                                        <img src={hotel.image} alt={hotel.name}/>
+                                        <h2>{hotel.name}</h2>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+                        <section className="section-hotels">
+                            <h1>Khách sạn nổi bật</h1>
+                            <ListProducts type="hotel" start={1} end={5} tourType="domestic" sliding={true}/>
+                        </section>
+                    </div>
+                </div>)}
                 {type === "attraction" && (<>
 
                 </>)}

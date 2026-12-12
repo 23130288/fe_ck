@@ -3,7 +3,7 @@ import {collection, getDocs} from "firebase/firestore";
 import {db} from "../firebase.ts";
 
 import MainPage from "../pages/MainPage.tsx";
-import SearchPage from "../pages/SearchPage.tsx";
+import {SearchPage} from "../pages/SearchPage.tsx";
 import ProductDetail from "../pages/ProductDetail.tsx";
 import Ct_OrderPage from "../pages/Ct_Order.tsx";
 import PaymentSuccess  from "../pages/PaymentSuccess.tsx";
