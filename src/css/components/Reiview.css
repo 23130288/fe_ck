@@ -106,6 +106,7 @@
 .review-popup-actions {
     display: flex;
     justify-content: flex-end;
+    gap: 10px;
     margin-top: 16px;
 }
 
@@ -118,4 +119,14 @@
     color: var(--color-white);
     cursor: pointer;
     font-weight: bold;
+}
+
+.review-popup-actions .review-popup-cancel {
+    border: 1px solid #d5deea;
+    background: #fff;
+    color: #536273;
+}
+
+.review-popup-actions .review-popup-submit:hover {
+    background: var(--color-blue-dark);
 }
