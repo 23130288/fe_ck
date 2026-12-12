@@ -1,9 +1,12 @@
 import {Link, useSearchParams} from "react-router-dom";
 import {useSelector} from "react-redux";
 import type {RootState} from "../../store/store.ts";
+import {useState} from "react";
+import Reiview from "../Reiview.tsx";
 
 export function Order() {
     const [searchParams] = useSearchParams();
+    const [reviewOrderCode, setReviewOrderCode] = useState<string | null>(null);
 
     const subType1 = searchParams.get("subType1") || "all";
     const subType2 = searchParams.get("subType2") || "all_order";
@@ -56,10 +59,23 @@ export function Order() {
                             <h3>{item.code}</h3>
                             <div className="info_value">{item.description}</div>
                             <span>Hạn sử dụng: {item.date}</span>
+                            <button
+                                type="button"
+                                className="order-review-button"
+                                onClick={() => setReviewOrderCode(item.code)}
+                            >
+                                Viết đánh giá
+                            </button>
                         </div>
                     </div>
                 ))}
             </div>
+            {reviewOrderCode && (
+                <Reiview
+                    orderCode={reviewOrderCode}
+                    onClose={() => setReviewOrderCode(null)}
+                />
+            )}
         </>
     );
 }
