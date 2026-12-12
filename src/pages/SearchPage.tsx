@@ -60,7 +60,6 @@ export default function SearchPage() {
             {isSearched ? (<div className="split-box-search grid">
                 <div className="filter-box">
                     <Filters type={type}/>
-                    {type === "attraction" && (<Filters type="tour"/>)}
                     {type === "a-day-tour" && (<Filters type="tour"/>)}
                 </div>
                 <div className="search-main">
