@@ -413,3 +413,118 @@
     padding: 20px 15px;
     color: #555;
 }
+
+.orders-page {
+    min-width: 0;
+}
+
+.orders-page .sub_header {
+    margin-left: 0;
+}
+
+.orders-page .sub_menu_item {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 75px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 15px 24px;
+}
+
+.order-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    color: var(--color-dark);
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.order-card:hover {
+    border-color: var(--color-blue);
+    background: var(--color-grayish);
+}
+
+.order-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.order-card__header h3 {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.order-card__status {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    padding: 5px 10px;
+    background: #e9f8ef;
+    color: #16834a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.order-card__status--cancelled {
+    background: #fff0ed;
+    color: #c64b39;
+}
+
+.order-card__details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.order-card__type {
+    color: var(--color-blue);
+    font-weight: 600;
+}
+
+.order-card__details strong {
+    color: var(--color-dark);
+}
+
+.order-card__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.order-card .order-review-button {
+    margin: 0;
+    padding: 8px 0 0 8px;
+}
+
+.orders-empty {
+    margin: 0;
+    padding: 20px 5px;
+    color: #555;
+}
+
+@media (max-width: 600px) {
+    .orders-page .sub_menu_item {
+        gap: 8px;
+    }
+
+    .orders-page .sub_menu_item a {
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    .orders-list {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+}

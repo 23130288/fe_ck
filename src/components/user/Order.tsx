@@ -10,6 +10,15 @@ export function Order() {
 
     const subType1 = searchParams.get("subType1") || "all";
     const subType2 = searchParams.get("subType2") || "all_order";
+    const typeLabels = {
+        flight: "Vé máy bay",
+        hotel: "Khách sạn",
+        tour: "Tour",
+    };
+    const statusLabels = {
+        processing: "Đang đặt",
+        cancelled: "Đã hủy",
+    };
 
     const orders = useSelector(
         (state: RootState) => state.orders.orders
@@ -22,7 +31,7 @@ export function Order() {
         return matchType && matchStatus;
     });
     return (
-        <>
+        <div className="orders-page">
             <div className="sub_header">
                 <div>
                     <h2>Order của tôi</h2>
@@ -52,13 +61,22 @@ export function Order() {
                 </div>
             </div>
 
-            <div className="info_list">
-                {filteredOrders.map(item => (
-                    <div className="info_row" data-nid={item.id} key={item.id}>
-                        <div className="info">
-                            <h3>{item.code}</h3>
-                            <div className="info_value">{item.description}</div>
-                            <span>Hạn sử dụng: {item.date}</span>
+            <div className="orders-list">
+                {filteredOrders.length > 0 ? filteredOrders.map(item => (
+                    <article className="order-card" data-nid={item.id} key={item.id}>
+                        <div className="order-card__header">
+                            <h3>{item.name}</h3>
+                            <span className={`order-card__status order-card__status--${item.status}`}>
+                                {statusLabels[item.status]}
+                            </span>
+                        </div>
+                        <div className="order-card__details">
+                            <span className="order-card__type">{typeLabels[item.type]}</span>
+                            <span>{item.description}</span>
+                            <span>Ngày đặt: {item.date}</span>
+                            <strong>{item.price.toLocaleString("vi-VN")} ₫</strong>
+                        </div>
+                        <div className="order-card__actions">
                             <button
                                 type="button"
                                 className="order-review-button"
@@ -67,8 +85,10 @@ export function Order() {
                                 Viết đánh giá
                             </button>
                         </div>
-                    </div>
-                ))}
+                    </article>
+                )) : (
+                    <p className="orders-empty">Không tìm thấy đơn hàng phù hợp.</p>
+                )}
             </div>
             {reviewOrderCode && (
                 <Reiview
@@ -76,6 +96,6 @@ export function Order() {
                     onClose={() => setReviewOrderCode(null)}
                 />
             )}
-        </>
+        </div>
     );
 }

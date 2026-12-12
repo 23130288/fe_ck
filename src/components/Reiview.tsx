@@ -65,7 +65,12 @@ export default function Reiview({orderCode, onClose}: ReiviewProps) {
                     placeholder="Chia sẻ cảm nhận của bạn..."
                 />
                 <div className="review-popup-actions">
-                    <button type="button" onClick={onClose}>Đóng</button>
+                    <button type="button" className="review-popup-cancel" onClick={onClose}>
+                        Đóng
+                    </button>
+                    <button type="button" className="review-popup-submit" onClick={onClose}>
+                        Gửi đánh giá
+                    </button>
                 </div>
             </section>
         </div>
