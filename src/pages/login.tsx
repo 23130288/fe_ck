@@ -13,6 +13,7 @@ export default function Login({onSuccess}: LoginProps) {
     const [rememberMe, setRememberMe] = useState(true);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const [forgotError, setForgotError] = useState("");
 
     const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -45,7 +46,10 @@ export default function Login({onSuccess}: LoginProps) {
                     type="email"
                     placeholder="you@example.com"
                     value={email}
-                    onChange={e => setEmail(e.target.value)}
+                    onChange={e => {
+                        setEmail(e.target.value);
+                        setForgotError("");
+                    }}
                     autoComplete="email"
                     required
                 />
@@ -71,9 +75,23 @@ export default function Login({onSuccess}: LoginProps) {
                         />
                         <span>Duy trì đăng nhập</span>
                     </label>
-                    <Link className="login-forgot-password" to="/confirm-code">Quên mật khẩu?</Link>
+                    <Link
+                        to="/confirm-code"
+                        className="login-forgot-password"
+                        onClick={event => {
+                            if (!email.trim()) {
+                                event.preventDefault();
+                                setForgotError("Vui lòng nhập email trước.");
+                            } else {
+                                setForgotError("");
+                            }
+                        }}
+                    >
+                        Quên mật khẩu?
+                    </Link>
                 </div>
 
+                {forgotError && <p className="login-card-error" role="alert">{forgotError}</p>}
                 {error && <p className="login-card-error" role="alert">{error}</p>}
 
                 <button type="submit" disabled={loading}>
