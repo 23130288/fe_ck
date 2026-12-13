@@ -9,6 +9,7 @@ import {useWishlist} from "../../api/Wishlist.ts";
 import LoginPopup from "../../components/LoginPopup.tsx";
 
 import type {Tour} from "../../type/Tour.tsx";
+import ExploreMap from "../../components/ExploreMap.tsx";
 
 interface TourDetailProps {
     product: Tour;
@@ -89,17 +90,45 @@ export default function TourDetail({product}: TourDetailProps) {
             </div>
         </section>
         <section className="section-information flex vertical">
+            <div className="cancelation-box flex horizontal">
+                <i className={`fa-solid ${product.cancellation_available ? "fa-check green" : "fa-xmark red"}`}></i>
+                <div className="flex vertical">
+                    {product.cancellation_available ? (<>
+                        <span className="green bold">Miễn phí hủy</span>
+                        <span>Có thể hủy miễn phí trước 24h</span>
+                    </>) : (<>
+                        <span className="red bold">Không hỗ trợ hủy miễn phí</span>
+                        <span>Vui lòng kiểm tra chính sách hủy trước khi đặt.</span>
+                    </>)}
+                </div>
+            </div>
+            <div className="duration-box flex horizontal">
+                <i className="fa-regular fa-clock"></i>
+                <span className="duration bold">Khoảng thời gian: {product.duration}</span>
+            </div>
             <h1>Tổng quan hành trình</h1>
-            <div className="features-box">
-                {product.included.map((feature, index) => (
-                    <div className="feature" key={index}>
-                        <i className="fa-solid fa-check"></i>
-                        <span>{feature}</span>
-                    </div>
+            <div className="description-box flex vertical">
+                <span className="description">{product.description}</span>
+            </div>
+            <div className="list-why-visits flex vertical">
+                <h2>Lý do nên đi</h2>
+                {product.reasons_to_visit.map((reason, index) => (
+                    <span key={index}><i className="fa-solid fa-check green"></i>{reason}</span>
                 ))}
             </div>
+            <div className="included-box flex vertical">
+                <h2>Bao gồm</h2>
+                <div className="features-box">
+                    {product.included.map((feature, index) => (
+                        <div className="feature" key={index}>
+                            <i className="fa-solid fa-check"></i>
+                            <span>{feature}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
             <div className="excluded-box flex vertical">
-                <span>Không bao gồm</span>
+                <h2>Không bao gồm</h2>
                 <div className="features-box">
                     {product.excluded.map((item, index) => (
                         <div className="feature" key={index}>
@@ -109,14 +138,17 @@ export default function TourDetail({product}: TourDetailProps) {
                     ))}
                 </div>
             </div>
-            <div className="description-box flex vertical">
-                <span className="description">{product.description}</span>
+            <div className="list-why-visits flex vertical">
+                <h2>Thông tin thêm</h2>
+                {product.additional_informations.map((reason, index) => (
+                    <span key={index}>{reason}</span>
+                ))}
             </div>
         </section>
         <section className="section-schedule flex vertical">
             <h1>Lịch trình chi tiết</h1>
             <div className="schedule-list flex vertical">
-                {product.schedule.map((item) => (
+                {product.schedule?.map((item) => (
                     <div className="schedule-day" key={item.day}>
                         <div className="schedule-header"
                              onClick={() => setOpenDay(openDay === item.day ? null : item.day)}>
@@ -135,6 +167,10 @@ export default function TourDetail({product}: TourDetailProps) {
                     </div>
                 ))}
             </div>
+        </section>
+        <section className="section-mini-map flex vertical">
+            <h1>Vị trí tour</h1>
+            <ExploreMap locations={product.locations} mini/>
         </section>
         <section className="section-date-pick flex vertical">
             <h1>Lịch khởi hành</h1>

@@ -17,9 +17,13 @@ export interface Tour {
     reviewNumbers: number;
     reviews: Review[];
     description: string;
-    schedule: Schedule[];
+    schedule?: Schedule[];
     included: string[];
     excluded: string[];
     max_guests: number;
     status: string;
+    reasons_to_visit: string[];
+    additional_informations: string[];
+    locations: { position: [number, number] }[];
+    cancellation_available: boolean;
 }

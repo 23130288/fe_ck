@@ -9,10 +9,12 @@ import type {RootState} from "../store/store.ts";
 
 interface ExploreMapProps {
     country?: string,
-    selectedAirport?: string
+    selectedAirport?: string,
+    locations?: { position: [number, number] }[],
+    mini?: boolean
 }
 
-export default function ExploreMap({country, selectedAirport}: ExploreMapProps) {
+export default function ExploreMap({country, selectedAirport, locations, mini}: ExploreMapProps) {
     const navigate = useNavigate();
     const markers = useSelector((state: RootState) => state.markers.flightMarkers);
     const filteredMarkers = markers.filter(marker => {
@@ -23,23 +25,32 @@ export default function ExploreMap({country, selectedAirport}: ExploreMapProps) 
 
     return (
         <div className="explore-map">
-            <MapContainer center={[14.0583, 108.2772]} zoom={6} scrollWheelZoom={true} className="leaflet-map">
+            <MapContainer center={locations?.[0]?.position ?? [14.0583, 108.2772]} zoom={mini ? 13 : 6}
+                          className={`leaflet-map ${mini ? "mini-map" : ""}`}>
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
-                {filteredMarkers.map((marker) => (
-                    <Marker key={marker.id} position={marker.position} eventHandlers={{
-                        click: () => {
-                            navigate(`/search?type=flight&autoSearch=true&airport=${marker.id}`)
-                        }
-                    }}>
-                        <Popup>
-                            <h3>{marker.name}</h3>
-                            <p>{marker.airport_code}</p>
-                            <p>{marker.city}, {marker.country}</p>
-                        </Popup>
-                    </Marker>
-                ))}
+                {locations && locations.length > 0 ? (
+                    locations.map((location, index) => (
+                        <Marker key={index} position={location.position}>
+                            <Popup>Vị trí tour</Popup>
+                        </Marker>
+                    ))
+                ) : (
+                    filteredMarkers.map((marker) => (
+                        <Marker key={marker.id} position={marker.position} eventHandlers={{
+                            click: () => {
+                                navigate(`/search?type=flight&autoSearch=true&airport=${marker.id}`);
+                            }
+                        }}>
+                            <Popup>
+                                <h3>{marker.name}</h3>
+                                <p>{marker.airport_code}</p>
+                                <p>{marker.city}, {marker.country}</p>
+                            </Popup>
+                        </Marker>
+                    ))
+                )}
             </MapContainer>
         </div>
     );
