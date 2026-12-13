@@ -29,6 +29,12 @@
     color: var(--color-dark);
 }
 
+.product-detail-main h2 {
+    font-size: var(--font-size-l);
+    font-weight: bold;
+    margin: 0 0 10px;
+}
+
 .product-detail-main .section-header .left-box span {
     font-size: var(--font-size-s);
     color: gray;
@@ -160,7 +166,7 @@
 /* ===================================================================================== */
 .product-detail-main .section-information {
     color: var(--color-dark);
-    gap: 16px;
+    gap: 20px;
 }
 
 .product-detail-main .section-information .features-box {
@@ -173,16 +179,22 @@
     display: flex;
     gap: 5px;
     justify-content: center;
+    align-items: center;
     padding: 10px;
     border-radius: 8px;
-    border: 1px solid lightgrey;
+    border: 1px solid var(--color-green);
+    color: var(--color-green);
     font-size: var(--font-size-s);
 }
 
 .product-detail-main .section-information .description-box {
     gap: 5px;
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-m);
     color: var(--color-dark);
+}
+
+.product-detail-main .section-information .included-box {
+    gap: 10px;
 }
 
 .product-detail-main .section-information .excluded-box {
@@ -196,6 +208,29 @@
 .product-detail-main .section-information .excluded-box .feature {
     border: 1px solid var(--color-red);
     color: var(--color-red);
+}
+
+.product-detail-main .section-information .list-why-visits {
+    gap: 12px;
+}
+
+.product-detail-main .section-information .list-why-visits span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-detail-main .section-information .cancelation-box {
+    gap: 10px;
+}
+
+.product-detail-main .section-information .cancelation-box > i {
+    margin-top: 3px;
+}
+
+.product-detail-main .section-information .duration-box {
+    gap: 10px;
+    align-items: center;
 }
 
 /* ==================================================================================== */
