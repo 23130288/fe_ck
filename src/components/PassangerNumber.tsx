@@ -7,16 +7,22 @@ interface PassangerNumberProps {
         adults: number;
         teens: number;
         kids: number;
-    }) => void;
+    }) => void,
+    maxPassengers?: number
 }
 
-export default function PassangerNumber({ onChange }: PassangerNumberProps) {
+export default function PassangerNumber({onChange, maxPassengers}: PassangerNumberProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [adults, setAdults] = useState(1);
     const [teens, setTeens] = useState(0);
     const [kids, setKids] = useState(0);
 
     const updatePassengers = (newAdults: number, newTeens: number, newKids: number) => {
+        const total = newAdults + newTeens + newKids;
+        if (total > (maxPassengers ?? 9999)) return;
+        setAdults(newAdults);
+        setTeens(newTeens);
+        setKids(newKids);
         onChange?.({adults: newAdults, teens: newTeens, kids: newKids});
     };
 
@@ -39,16 +45,15 @@ export default function PassangerNumber({ onChange }: PassangerNumberProps) {
                     <div className="counter">
                         <button type="button" disabled={adults <= 1} onClick={() => {
                             const value = Math.max(1, adults - 1);
-                            setAdults(value);
                             updatePassengers(value, teens, kids);
                         }}>−
                         </button>
                         <span>{adults}</span>
-                        <button type="button" onClick={() => {
-                            const value = adults + 1;
-                            setAdults(value);
-                            updatePassengers(value, teens, kids);
-                        }}>+
+                        <button type="button" disabled={adults + teens + kids >= (maxPassengers ?? 9999)}
+                                onClick={() => {
+                                    const value = adults + 1;
+                                    updatePassengers(value, teens, kids);
+                                }}>+
                         </button>
                     </div>
                 </div>
@@ -60,16 +65,16 @@ export default function PassangerNumber({ onChange }: PassangerNumberProps) {
                     <div className="counter">
                         <button type="button" disabled={teens <= 0} onClick={() => {
                             const value = Math.max(0, teens - 1);
-                            setTeens(value);
                             updatePassengers(adults, value, kids);
                         }}>−
                         </button>
                         <span>{teens}</span>
-                        <button type="button" disabled={teens + kids >= adults * 2} onClick={() => {
-                            const value = teens + 1;
-                            setTeens(value);
-                            updatePassengers(adults, value, kids);
-                        }}>+
+                        <button type="button"
+                                disabled={teens + kids >= adults * 2 || adults + teens + kids >= (maxPassengers ?? 9999)}
+                                onClick={() => {
+                                    const value = teens + 1;
+                                    updatePassengers(adults, value, kids);
+                                }}>+
                         </button>
                     </div>
                 </div>
@@ -81,16 +86,16 @@ export default function PassangerNumber({ onChange }: PassangerNumberProps) {
                     <div className="counter">
                         <button type="button" disabled={kids <= 0} onClick={() => {
                             const value = Math.max(0, kids - 1);
-                            setKids(value);
                             updatePassengers(adults, teens, value);
                         }}>−
                         </button>
                         <span>{kids}</span>
-                        <button type="button" disabled={teens + kids >= adults * 2} onClick={() => {
-                            const value = kids + 1;
-                            setKids(value);
-                            updatePassengers(adults, teens, value);
-                        }}>+
+                        <button type="button"
+                                disabled={teens + kids >= adults * 2 || adults + teens + kids >= (maxPassengers ?? 9999)}
+                                onClick={() => {
+                                    const value = kids + 1;
+                                    updatePassengers(adults, teens, value);
+                                }}>+
                         </button>
                     </div>
                 </div>

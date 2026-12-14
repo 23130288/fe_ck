@@ -18,6 +18,10 @@ export interface Tour {
     reviews: Review[];
     description: string;
     schedule?: Schedule[];
+    segments?: {
+        title: string;
+        description: string;
+    }[];
     included: string[];
     excluded: string[];
     max_guests: number;
