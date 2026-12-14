@@ -8,6 +8,26 @@
     font-size: var(--font-size-s);
 }
 
+.hotel-main .section-overview .review-box {
+    border: none;
+}
+
+.hotel-main .section-overview .review-box .review-points-box {
+    border: 1px solid lightgrey;
+    border-radius: 4px;
+    padding-bottom: 16px;
+}
+
+.hotel-main .section-information .features-box {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hotel-main .section-information .features-box .feature {
+    justify-content: flex-start;
+    border: 1px solid gray;
+    color: gray;
+}
+
 /* ==================================================================================== */
 /* ================================ section-room-types ================================ */
 /* ==================================================================================== */
@@ -50,14 +70,14 @@
 }
 
 /* =========== section-room-types /// split-box /// room-item =========== */
+.hotel-main .section-room-types .split-box .room-list {
+    gap: 0;
+}
+
 .hotel-main .section-room-types .split-box .room-list .room-item {
     display: grid;
     grid-template-columns: 2fr 0.7fr 0.3fr;
     border-bottom: 1px solid var(--color-light-blue);
-}
-
-.hotel-main .section-room-types .split-box .room-list .room-item:last-child {
-    border-bottom: none;
 }
 
 .hotel-main .section-room-types .room-item .room-info {
@@ -123,7 +143,17 @@
     display: flex;
     padding: 8px;
     border-left: 1px solid var(--color-light-blue);
-    gap: 10px;
+    gap: 20px;
+}
+
+.hotel-main .section-room-types .split-box .pricing-box .passenger-box {
+    border-top: 1px solid lightgrey;
+}
+
+.hotel-main .section-room-types .split-box .pricing-box .passenger-box,
+.hotel-main .section-room-types .split-box .pricing-box .date-box {
+    padding: 10px 0 10px;
+    border-bottom: 1px solid lightgrey;
 }
 
 .hotel-main .section-room-types .pricing-box .reserve-button {
@@ -140,4 +170,10 @@
 
 .hotel-main .section-room-types .pricing-box .reserve-button:hover {
     background: var(--color-grey-blue);
+}
+
+.hotel-main .section-room-types .pricing-box .reserve-button:disabled {
+    background: gray;
+    color: white;
+    cursor: not-allowed;
 }

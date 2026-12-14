@@ -148,24 +148,36 @@ export default function TourDetail({product}: TourDetailProps) {
         <section className="section-schedule flex vertical">
             <h1>Lịch trình chi tiết</h1>
             <div className="schedule-list flex vertical">
-                {product.schedule?.map((item) => (
-                    <div className="schedule-day" key={item.day}>
-                        <div className="schedule-header"
-                             onClick={() => setOpenDay(openDay === item.day ? null : item.day)}>
-                            <span>Ngày {item.day}: {item.title}</span>
-                            <i className={`fa-solid ${openDay === item.day ? "fa-solid fa-angle-up" : "fa-solid fa-angle-down"}`}></i>
-                        </div>
-                        {openDay === item.day && (
-                            <div className="schedule-content flex vertical">
-                                {item.activities.map((activity, index) => (
-                                    <div className="schedule-activity" key={index}>
-                                        <p>{activity}</p>
-                                    </div>
-                                ))}
+                {product.schedule?.length ? (
+                    product.schedule.map((item) => (
+                        <div className="schedule-day" key={item.day}>
+                            <div className="schedule-header"
+                                 onClick={() => setOpenDay(openDay === item.day ? null : item.day)}>
+                                <span>Ngày {item.day}: {item.title}</span>
+                                <i className={`fa-solid ${openDay === item.day ? "fa-solid fa-angle-up" : "fa-solid fa-angle-down"}`}></i>
                             </div>
-                        )}
-                    </div>
-                ))}
+                            {openDay === item.day && (
+                                <div className="schedule-content flex vertical">
+                                    {item.activities.map((activity, index) => (
+                                        <div className="schedule-activity" key={index}>
+                                            <p>{activity}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    ))
+                ) : (
+                    product.segments?.map((segment, index) => (
+                        <div className="segment-item flex horizontal" key={index}>
+                            <i className="fa-regular fa-circle"></i>
+                            <div className="item-content flex vertical">
+                                <span>Đi qua: <span className="bold">{segment.title}</span></span>
+                                <span>{segment.description}</span>
+                            </div>
+                        </div>
+                    ))
+                )}
             </div>
         </section>
         <section className="section-mini-map flex vertical">
