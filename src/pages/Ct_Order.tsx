@@ -92,6 +92,10 @@ export default function Ct_OrderPage() {
     const [user, setUser] = useState<User | null>(null);
     const [error, setError] = useState("");
 
+    const [walletBalance] = useState(750000);
+    const [paymentMethod, setPaymentMethod] = useState<"wallet" | "direct" | "">("wallet");
+    const [showWalletWarning, setShowWalletWarning] = useState(false);
+
     useEffect(() => {
         let active = true;
         let requestId = 0;
@@ -200,24 +204,47 @@ export default function Ct_OrderPage() {
     const handleContinue = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
+        if (!paymentMethod) {
+            alert("Vui lòng chọn phương thức thanh toán.");
+            return;
+        }
+
+        if (paymentMethod === "wallet" && walletBalance < total) {
+            setShowWalletWarning(true);
+            return;
+        }
+
         const formData = new FormData(e.currentTarget);
 
-        navigate("/payment-success", {
-            state: {
-                booking,
-                user,
-                total,
-                customer: {
-                    lastName: formData.get("lastName"),
-                    firstName: formData.get("firstName"),
-                    email: formData.get("email"),
-                    phone: formData.get("phone"),
-                    address: formData.get("address"),
-                    nationality: formData.get("nationality"),
-                    specialRequest: formData.get("specialRequest")
-                }
+        const paymentData = {
+            booking,
+            user,
+            total,
+            walletBalance,
+            customer: {
+                lastName: formData.get("lastName"),
+                firstName: formData.get("firstName"),
+                email: formData.get("email"),
+                phone: formData.get("phone"),
+                address: formData.get("address"),
+                nationality: formData.get("nationality"),
+                specialRequest: formData.get("specialRequest")
             }
-        });
+        };
+
+        if (paymentMethod === "direct") {
+            navigate("/payment-qr", {
+                state: paymentData
+            });
+        } else {
+            navigate("/payment-success", {
+                state: {
+                    ...paymentData,
+                    paymentMethod: "wallet",
+                    walletBalanceAfter: walletBalance - total
+                }
+            });
+        }
     };
 
     return (
@@ -324,6 +351,43 @@ export default function Ct_OrderPage() {
                                 <textarea name="specialRequest" rows={4} placeholder="Nhập yêu cầu của bạn tại đây..."/>
                             </div>
 
+                            <div className="payment_section">
+                                <h3>Thông tin thanh toán</h3>
+
+                                <div className="wallet_balance">
+                                    <div className="wallet_icon">▣</div>
+                                    <div>
+                                        <span>Số dư ví hiện tại</span>
+                                        <h2>{formatPrice(walletBalance)}</h2>
+                                    </div>
+                                </div>
+
+                                <label className={`payment_option ${paymentMethod === "wallet" ? "selected" : ""}`}
+                                       onClick={() => {
+                                           setPaymentMethod("wallet");
+                                           if (walletBalance < total) {
+                                               setShowWalletWarning(true);
+                                           }
+                                       }}>
+                                    <input type="radio" name="paymentMethod" value="wallet"
+                                           checked={paymentMethod === "wallet"}
+                                           onChange={() => setPaymentMethod("wallet")}/>
+                                    <span className="payment_option_icon">▣</span>
+                                    <span>Ví của website</span>
+
+                                    <span className={walletBalance >= total ? "wallet_enough" : "wallet_not_enough"}>
+                                        {walletBalance >= total ? "Đủ tiền" : "Không đủ tiền"}</span>
+                                </label>
+
+                                <label className={`payment_option ${paymentMethod === "direct" ? "selected" : ""}`}>
+                                    <input type="radio" name="paymentMethod" value="direct"
+                                           checked={paymentMethod === "direct"}
+                                           onChange={() => setPaymentMethod("direct")}/>
+                                    <span className="payment_option_icon">▤</span>
+                                    <span>Thanh toán trực tiếp</span>
+                                    <span className="qr_badge">Quét mã QR</span>
+                                </label>
+                            </div>
                             <div className="form_group">
                                 <div className="booking_submit">
                                     <div className="booking_submit_info">
@@ -334,6 +398,32 @@ export default function Ct_OrderPage() {
                                 </div>
                             </div>
                         </form>
+
+                        {showWalletWarning && (
+                            <div className="wallet_modal_overlay">
+                                <div className="wallet_modal">
+                                    <button type="button" className="wallet_modal_close" onClick={() => {
+                                        setShowWalletWarning(false);
+                                        setPaymentMethod("");
+                                    }}>x
+                                    </button>
+
+                                    <div className="wallet_warning_icon">!</div>
+                                    <h2>Không đủ số dư trong ví</h2>
+                                    <p>Số dư hiện tại của bạn là {formatPrice(walletBalance)}, không đủ để thanh
+                                        toán {formatPrice(total)}.</p>
+                                    <div className="wallet_modal_actions">
+                                        <button type="button" onClick={() => {
+                                            setShowWalletWarning(false);
+                                            setPaymentMethod("");
+                                        }}>Hủy
+                                        </button>
+                                        <button type="button" onClick={() => navigate("/")}>Nạp thêm
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

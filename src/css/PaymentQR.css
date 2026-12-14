@@ -1,0 +1,76 @@
+.qr_payment_container {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    border: 1px solid #777;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.qr_back {
+    display: block;
+    border: none;
+    background: none;
+    color: var(--color-blue);
+    font-size: var(--font-size-m);
+    cursor: pointer;
+}
+
+.qr_header {
+    margin: 25px 0;
+}
+
+.qr_header h1 {
+    font-size: var(--font-size-xl);
+    margin: 0 0 10px;
+}
+
+.qr_header p {
+    font-size: var(--font-size-m);
+}
+
+.qr_image {
+    display: inline-flex;
+    padding: 12px;
+    border: 1px solid #9bc3ff;
+    border-radius: 12px;
+    margin: 5px 0 20px;
+}
+
+.qr_image img {
+    width: 210px;
+    height: 210px;
+}
+
+.qr_timer {
+    background: #eaf2ff;
+    border: 1px solid #b7d4ff;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.qr_timer h2 {
+    color: var(--color-blue);
+    font-size: 30px;
+    margin: 0 0 5px;
+}
+
+.qr_timer span {
+    font-size: var(--font-size-m);
+}
+
+.qr_amount {
+    border-top: 1px solid #ddd;
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.qr_amount span {
+    font-size: var(--font-size-m);
+}
+
+.qr_amount h2 {
+    color: var(--color-blue);
+    margin: 8px 0 0;
+    font-size: var(--font-size-xl);
+}
