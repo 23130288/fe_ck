@@ -509,3 +509,159 @@
     font-weight: 700;
     color: var(--color-blue);
 }
+
+.payment_section {
+    border-top: 1px solid #555;
+    padding-top: 18px;
+}
+
+.payment_section h3 {
+    font-size: var(--font-size-l);
+    margin: 0 0 12px;
+}
+
+.wallet_balance {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 15px 20px;
+    background: #eaf2ff;
+    border: 1px solid #9bc3ff;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.wallet_icon {
+    font-size: 35px;
+    color: var(--color-blue);
+}
+
+.wallet_balance span {
+    font-size: var(--font-size-m);
+}
+
+.wallet_balance h2 {
+    color: var(--color-blue);
+    font-size: var(--font-size-xl);
+    margin: 5px 0 0;
+}
+
+.payment_option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 5px;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+    font-size: var(--font-size-m);
+}
+
+.payment_option input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-blue);
+    cursor: pointer;
+}
+
+.payment_option_icon {
+    font-size: 23px;
+    color: var(--color-blue);
+}
+
+.wallet_enough {
+    color: #16833b;
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.wallet_not_enough {
+    color: var(--color-red);
+    font-weight: 600;
+    margin-left: auto;
+}
+
+.qr_badge {
+    background: #eaf2ff;
+    color: var(--color-blue);
+    border: 1px solid #b7d4ff;
+    border-radius: 20px;
+    padding: 5px 12px;
+    margin-left: auto;
+    font-size: var(--font-size-s);
+}
+
+.wallet_modal_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.wallet_modal {
+    position: relative;
+    width: min(400px, calc(100% - 30px));
+    background: var(--color-white);
+    padding: 35px 28px 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.wallet_modal_close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.wallet_warning_icon {
+    width: 55px;
+    height: 55px;
+    border: 4px solid #ff9800;
+    color: #ff9800;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: 700;
+    margin: 0 auto 18px;
+}
+
+.wallet_modal h2 {
+    font-size: var(--font-size-xl);
+    margin: 0 0 12px;
+}
+
+.wallet_modal p {
+    font-size: var(--font-size-m);
+    line-height: 1.6;
+}
+
+.wallet_modal_actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.wallet_modal_actions button {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    background: white;
+    cursor: pointer;
+    font-size: var(--font-size-m);
+    font-weight: 600;
+}
+
+.wallet_modal_actions button {
+    background: var(--color-blue);
+    color: white;
+    border-color: var(--color-blue);
+}
