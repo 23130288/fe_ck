@@ -43,8 +43,10 @@ export type BookingState =
     }[];
     totalRooms?: number;
     totalPrice?: number;
-    checkIn?: string;
-    checkOut?: string;
+    bookingDates: {
+        checkIn: string;
+        checkOut: string;
+    };
     rooms?: number;
 } | {
     type: "attraction";
