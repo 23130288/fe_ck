@@ -1,0 +1,18 @@
+.house-rule {
+    grid-template-columns: 0.4fr 1fr;
+    padding: 30px 20px;
+    margin: 0 15px;
+    border-bottom: 1px solid lightgrey;
+}
+.house-rule.no-bottom-border {
+    border-bottom: none;
+}
+
+.house-rule h3 {
+    margin: 0;
+    font-size: var(--font-size-m);
+}
+
+.house-rule .house-rule-title {
+    align-items: center;
+}
