@@ -14,3 +14,10 @@
     border-radius: 12px;
     overflow: hidden;
 }
+
+.leaflet-map.mini-map2 {
+    width: 100%;
+    height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+}

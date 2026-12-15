@@ -177,3 +177,59 @@
     color: white;
     cursor: not-allowed;
 }
+
+/* ==================================================================================== */
+/* =================================== section-area =================================== */
+/* ==================================================================================== */
+.hotel-main .section-area .list-areas {
+    gap: 10px;
+    width: 30%;
+    padding-bottom: 20px;
+    border-bottom: 1px solid lightgrey;
+}
+
+.hotel-main .section-area .list-areas .area-item > .distance {
+    color: var(--color-gray);
+}
+
+.hotel-main .section-area .restaurant-box {
+    border: 1px solid lightgrey;
+    padding: 10px 20px 20px;
+    border-radius: 6px;
+    width: 40%;
+    gap: 4px;
+}
+
+.hotel-main .section-area .restaurant-box span {
+    font-size: var(--font-size-m);
+}
+
+.hotel-main .section-area .restaurant-box > .bold {
+    margin-top: 5px;
+}
+
+/* ==================================================================================== */
+/* =============================== section-faciltities ================================ */
+/* ==================================================================================== */
+.hotel-main .section-faciltities h1 {
+    margin-bottom: 20px;
+}
+
+.hotel-main .section-faciltities .list-facilities {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 10px;
+}
+
+/* ==================================================================================== */
+/* ============================ section-section-house-rules =========================== */
+/* ==================================================================================== */
+.hotel-main .section-house-rules h1 {
+    margin-bottom: 20px;
+}
+
+.hotel-main .section-house-rules .list-house-rules {
+    gap: 10px;
+    border-radius: 8px;
+    border: 1px solid lightgrey;
+}
