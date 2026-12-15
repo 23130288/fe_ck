@@ -15,6 +15,7 @@ import ConfirmCode from "../pages/confirmcode.tsx";
 import ChangePassword from "../pages/changepassword.tsx";
 import Register from "../pages/register.tsx";
 import Wallet from "../pages/Wallet.tsx";
+import AddFund from "../pages/AddFund.tsx";
 
 import Layout from "./Layout.tsx";
 import ErrorPage from "./ErrorPage.tsx";
@@ -168,6 +169,10 @@ export const router = createBrowserRouter([
             {
                 path: "wallet",
                 element: <Wallet/>
+            },
+            {
+                path: "addfund",
+                element: <AddFund/>
             }
         ]
     },

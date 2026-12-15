@@ -10,6 +10,7 @@ export default function PaymentQR() {
     const navigate = useNavigate();
 
     const paymentData = location.state;
+    const isWalletTopUp = paymentData?.walletTopUp === true;
 
     const [timeLeft, setTimeLeft] = useState(300);
 
@@ -24,6 +25,17 @@ export default function PaymentQR() {
         }, 1000);
 
         const demoPayment = setTimeout(() => {
+            if (paymentData.walletTopUp) {
+                navigate("/ct_orderPage", {
+                    replace: true,
+                    state: {
+                        booking: paymentData.booking,
+                        walletBalance: paymentData.walletBalance + paymentData.total
+                    }
+                });
+                return;
+            }
+
             navigate("/payment-success", {
                 state: {
                     ...paymentData,
@@ -37,7 +49,7 @@ export default function PaymentQR() {
             clearInterval(countdown);
             clearTimeout(demoPayment);
         };
-    }, []);
+    }, [navigate, paymentData]);
 
     const minutes = Math.floor(timeLeft / 60);
     const seconds = timeLeft % 60;
@@ -48,8 +60,12 @@ export default function PaymentQR() {
                 <button className="qr_back" onClick={() => navigate(-1)}> Quay lại</button>
 
                 <div className="qr_header">
-                    <h1>Quét mã để thanh toán</h1>
-                    <p>Vui lòng quét mã QR để thanh toán trong vòng 5 phút</p>
+                    <h1>{isWalletTopUp ? "Quét mã QR để nạp tiền" : "Quét mã để thanh toán"}</h1>
+                    <p>
+                        {isWalletTopUp
+                            ? "Quét mã QR để hoàn tất nạp tiền vào ví."
+                            : "Vui lòng quét mã QR để thanh toán trong vòng 5 phút"}
+                    </p>
                 </div>
 
                 <div className="qr_image">
@@ -67,7 +83,7 @@ export default function PaymentQR() {
                 </div>
 
                 <div className="qr_amount">
-                    <span>Tổng thanh toán</span>
+                    <span>{isWalletTopUp ? "Số tiền nạp" : "Tổng thanh toán"}</span>
                     <h2>{formatPrice(paymentData.total)}</h2>
                 </div>
             </div>

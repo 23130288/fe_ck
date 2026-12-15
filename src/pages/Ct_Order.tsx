@@ -1,12 +1,12 @@
 import "../css/ct_Order.css";
 
-import {useLocation, useNavigate} from "react-router";
-import {useEffect, useState} from "react";
-import type {FormEvent} from "react";
+import { useLocation, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 
-import {onAuthStateChanged} from "firebase/auth";
-import {doc, getDoc} from "firebase/firestore";
-import {auth, db} from "../firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "../firebase";
 
 import FlightOrder from "../components/order/FlightOrder";
 import TourOrder from "../components/order/TourOrder";
@@ -15,49 +15,49 @@ import AttractionOrder from "../components/order/AttractionOrder";
 
 export type BookingState =
     | {
-    type: "flight";
-    flight: any;
-    selectedFare: any;
-}
+        type: "flight";
+        flight: any;
+        selectedFare: any;
+    }
     | {
-    type: "tour";
-    product: any;
-    departureDate?: string;
+        type: "tour";
+        product: any;
+        departureDate?: string;
 
-    passengers?: {
-        adults: number;
-        teens: number;
-        kids: number;
-    };
-}
+        passengers?: {
+            adults: number;
+            teens: number;
+            kids: number;
+        };
+    }
     | {
-    type: "hotel";
-    product: any;
-    roomList?: {
-        id: number;
-        name: string;
-        image: string;
-        price: number;
-        quantity: number;
-        total: number;
-    }[];
-    totalRooms?: number;
-    totalPrice?: number;
-    checkIn?: string;
-    checkOut?: string;
-    rooms?: number;
-} | {
-    type: "attraction";
-    product: any;
-    ticket: any;
-    selectedDate: string;
-    selectedTime?: string;
-    passengers: {
-        adults: number;
-        teens: number;
-        kids: number;
+        type: "hotel";
+        product: any;
+        roomList?: {
+            id: number;
+            name: string;
+            image: string;
+            price: number;
+            quantity: number;
+            total: number;
+        }[];
+        totalRooms?: number;
+        totalPrice?: number;
+        checkIn?: string;
+        checkOut?: string;
+        rooms?: number;
+    } | {
+        type: "attraction";
+        product: any;
+        ticket: any;
+        selectedDate: string;
+        selectedTime?: string;
+        passengers: {
+            adults: number;
+            teens: number;
+            kids: number;
+        };
     };
-};
 
 export type User = {
     address: string;
@@ -83,17 +83,25 @@ export type User = {
 export const formatPrice = (value: number) =>
     value.toLocaleString("vi-VN") + " ₫";
 
+type CtOrderRouteState = BookingState | {
+    booking: BookingState;
+    walletBalance: number;
+};
+
 export default function Ct_OrderPage() {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const booking = location.state as BookingState | null;
-
+    const routeState = location.state as CtOrderRouteState | null;
+    const booking = routeState && "booking" in routeState ? routeState.booking : routeState;
+    const startingWalletBalance = routeState && "walletBalance" in routeState
+        ? routeState.walletBalance
+        : 750000;
     const [user, setUser] = useState<User | null>(null);
     const [error, setError] = useState("");
 
-    const [walletBalance] = useState(750000);
-    const [paymentMethod, setPaymentMethod] = useState<"wallet" | "direct" | "">("wallet");
+    const [walletBalance] = useState(startingWalletBalance);
+    const [paymentMethod, setPaymentMethod] = useState<"wallet" | "direct" | "visa" | "">("wallet");
     const [showWalletWarning, setShowWalletWarning] = useState(false);
 
     useEffect(() => {
@@ -276,19 +284,19 @@ export default function Ct_OrderPage() {
                         switch (booking.type) {
                             case "flight":
                                 return (
-                                    <FlightOrder booking={booking} formatPrice={formatPrice}/>
+                                    <FlightOrder booking={booking} formatPrice={formatPrice} />
                                 );
                             case "tour":
                                 return (
-                                    <TourOrder booking={booking} formatPrice={formatPrice}/>
+                                    <TourOrder booking={booking} formatPrice={formatPrice} />
                                 );
                             case "hotel":
                                 return (
-                                    <HotelOrder booking={booking} formatPrice={formatPrice}/>
+                                    <HotelOrder booking={booking} formatPrice={formatPrice} />
                                 );
                             case "attraction":
                                 return (
-                                    <AttractionOrder booking={booking} formatPrice={formatPrice}/>
+                                    <AttractionOrder booking={booking} formatPrice={formatPrice} />
                                 );
                         }
                     })()}
@@ -315,40 +323,40 @@ export default function Ct_OrderPage() {
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Họ và tên đệm <span className="required">*</span></label>
-                                    <input type="text" name="lastName" defaultValue={lastName} required/>
+                                    <input type="text" name="lastName" defaultValue={lastName} required />
                                 </div>
                                 <div className="form_group">
                                     <label>Tên <span className="required">*</span></label>
-                                    <input type="text" name="firstName" defaultValue={firstName} required/>
+                                    <input type="text" name="firstName" defaultValue={firstName} required />
                                 </div>
                             </div>
 
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Email <span className="required">*</span></label>
-                                    <input type="email" name="email" defaultValue={user.email} required/>
+                                    <input type="email" name="email" defaultValue={user.email} required />
                                 </div>
 
                                 <div className="form_group">
                                     <label>Số điện thoại <span className="required">*</span></label>
-                                    <input type="tel" name="phone" defaultValue={user.phone} required/>
+                                    <input type="tel" name="phone" defaultValue={user.phone} required />
                                 </div>
                             </div>
 
                             <div className="form_row">
                                 <div className="form_group">
                                     <label>Địa chỉ <span className="required">*</span></label>
-                                    <input type="text" name="address" defaultValue={user.address} required/>
+                                    <input type="text" name="address" defaultValue={user.address} required />
                                 </div>
                                 <div className="form_group">
                                     <label>Quốc tịch</label>
-                                    <input type="text" name="nationality" defaultValue={user.nationality}/>
+                                    <input type="text" name="nationality" defaultValue={user.nationality} />
                                 </div>
                             </div>
 
                             <div className="form_group">
                                 <label>Yêu cầu đặc biệt (không bắt buộc)</label>
-                                <textarea name="specialRequest" rows={4} placeholder="Nhập yêu cầu của bạn tại đây..."/>
+                                <textarea name="specialRequest" rows={4} placeholder="Nhập yêu cầu của bạn tại đây..." />
                             </div>
 
                             <div className="payment_section">
@@ -363,15 +371,15 @@ export default function Ct_OrderPage() {
                                 </div>
 
                                 <label className={`payment_option ${paymentMethod === "wallet" ? "selected" : ""}`}
-                                       onClick={() => {
-                                           setPaymentMethod("wallet");
-                                           if (walletBalance < total) {
-                                               setShowWalletWarning(true);
-                                           }
-                                       }}>
+                                    onClick={() => {
+                                        setPaymentMethod("wallet");
+                                        if (walletBalance < total) {
+                                            setShowWalletWarning(true);
+                                        }
+                                    }}>
                                     <input type="radio" name="paymentMethod" value="wallet"
-                                           checked={paymentMethod === "wallet"}
-                                           onChange={() => setPaymentMethod("wallet")}/>
+                                        checked={paymentMethod === "wallet"}
+                                        onChange={() => setPaymentMethod("wallet")} />
                                     <span className="payment_option_icon">▣</span>
                                     <span>Ví của website</span>
 
@@ -381,11 +389,19 @@ export default function Ct_OrderPage() {
 
                                 <label className={`payment_option ${paymentMethod === "direct" ? "selected" : ""}`}>
                                     <input type="radio" name="paymentMethod" value="direct"
-                                           checked={paymentMethod === "direct"}
-                                           onChange={() => setPaymentMethod("direct")}/>
+                                        checked={paymentMethod === "direct"}
+                                        onChange={() => setPaymentMethod("direct")} />
                                     <span className="payment_option_icon">▤</span>
                                     <span>Thanh toán trực tiếp</span>
                                     <span className="qr_badge">Quét mã QR</span>
+                                </label>
+
+                                <label className={`payment_option ${paymentMethod === "visa" ? "selected" : ""}`}>
+                                    <input type="radio" name="paymentMethod" value="visa"
+                                        checked={paymentMethod === "visa"}
+                                        onChange={() => setPaymentMethod("visa")} />
+                                    <span className="payment_option_icon">▤</span>
+                                    <span>Visa •••• •••• •••• 4242</span>
                                 </label>
                             </div>
                             <div className="form_group">
@@ -418,7 +434,13 @@ export default function Ct_OrderPage() {
                                             setPaymentMethod("");
                                         }}>Hủy
                                         </button>
-                                        <button type="button" onClick={() => navigate("/")}>Nạp thêm
+                                        <button type="button" onClick={() => navigate("/addfund", {
+                                            state: {
+                                                booking,
+                                                walletBalance,
+                                                requiredAmount: total - walletBalance
+                                            }
+                                        })}>Nạp thêm
                                         </button>
                                     </div>
                                 </div>
