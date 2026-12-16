@@ -140,8 +140,8 @@ export default function PaymentSuccess() {
                                         <label>{product.name}</label>
                                         <p>{room.name}</p>
                                         <p>{product.place}, {product.city}, {product.country}</p>
-                                        <p>Nhận phòng: {booking.checkIn || "Chưa có thông tin"}</p>
-                                        <p>Trả phòng: {booking.checkOut || "Chưa có thông tin"}</p>
+                                        <p>Nhận phòng: {booking.bookingDates.checkIn || "Chưa có thông tin"}</p>
+                                        <p>Trả phòng: {booking.bookingDates.checkOut || "Chưa có thông tin"}</p>
                                     </div>
                                 </div>
 
@@ -222,8 +222,8 @@ export default function PaymentSuccess() {
 
                     <div className="line"></div>
 
-                    <div className="step active">
-                        <span className="step_num">3</span>
+                    <div className="step completed">
+                        <span className="step_num">✓</span>
                         <span>Hoàn tất đặt vé</span>
                     </div>
                 </div>

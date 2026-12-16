@@ -9,6 +9,9 @@ import {useWishlist} from "../../api/Wishlist.ts";
 import LoginPopup from "../../components/LoginPopup.tsx";
 import PassangerNumber from "../../components/PassangerNumber.tsx";
 import DatePicker from "../../components/DatePicker.tsx";
+import ExploreMap from "../../components/ExploreMap.tsx";
+import HotelFacility from "../../components/HotelFacility.tsx";
+import HotelHouseRule from "../../components/HotelHouseRule.tsx";
 
 interface HotelDetailProps {
     product: Hotel;
@@ -158,6 +161,9 @@ export default function HotelDetail({product}: HotelDetailProps) {
                     </div>
                     <span className="review-points">{product.reviewPoints}</span>
                 </div>
+                <div className="map-box">
+                    <ExploreMap locations={product.locations} mini2/>
+                </div>
             </div>
         </section>
         <section className="section-information flex vertical">
@@ -277,14 +283,69 @@ export default function HotelDetail({product}: HotelDetailProps) {
             </>)}
         </section>
         <section className="section-area flex vertical">
-            <h1>Khu vực</h1>
-            <h1>Nhà hàng</h1>
+            <h1>Khu vực gần đây</h1>
+            <div className="list-areas flex vertical">
+                {product.area_info?.restaurants_cafes?.map((item) => (
+                    <div className="area-item flex horizontal space-between">
+                        <span>{item.name}</span>
+                        <span className="distance">{item.distance}</span>
+                    </div>
+                ))}
+            </div>
+            <h1>Các nhà hàng</h1>
+            <div className="restaurant-box flex vertical">
+                <h2>Nhà hàng #{product.area_info.restaurants.on_site}</h2>
+                {product.area_info.restaurants.details.map((resItem) => (<>
+                    <span className="bold">Ẩm thực</span>
+                    <span>{resItem.cuisine.join(" . ")}</span>
+                    <span className="bold">Không khí</span>
+                    <span>{resItem.ambience.join(" . ")}</span>
+                    <span className="bold">Thời gian mở</span>
+                    <span>{resItem.open_for.join(" . ")}</span>
+                </>))}
+            </div>
         </section>
         <section className="section-faciltities flex vertical">
-            <h1>Cơ sở hạ tầng</h1>
+            <h1>Các tiện nghi</h1>
+            <div className="list-facilities grid">
+                <HotelFacility title="Tiện nghi nổi bật" items={product.facilities.great_for_your_stay} icon="fa-star"/>
+                <HotelFacility title="Phòng tắm" items={product.facilities.bathroom} icon="fa-bath"/>
+                <HotelFacility title="Phòng ngủ" items={product.facilities.bedroom} icon="fa-bed"/>
+                <HotelFacility title="Tầm nhìn" items={product.facilities.view} icon="fa-mountain-sun"/>
+                <HotelFacility title="Ngoài trời" items={product.facilities.outdoors} icon="fa-tree"/>
+                <HotelFacility title="Ăn uống" items={product.facilities.food_and_drink} icon="fa-utensils"/>
+                <HotelFacility title="Internet" items={product.facilities.internet} icon="fa-wifi"/>
+                <HotelFacility title="Bãi đỗ xe" items={product.facilities.parking} icon="fa-square-parking"/>
+                <HotelFacility title="Hoạt động" items={product.facilities.activities} icon="fa-person-running"/>
+                <HotelFacility title="Dịch vụ lễ tân" items={product.facilities.front_desk_services}
+                               icon="fa-bell-concierge"/>
+                <HotelFacility title="Dịch vụ vệ sinh" items={product.facilities.cleaning_services} icon="fa-broom"/>
+                <HotelFacility title="Tiện nghi chung" items={product.facilities.general}/>
+                <HotelFacility title="Hồ bơi và Spa" items={product.facilities.pool_and_spa} icon="fa-spa"/>
+            </div>
         </section>
         <section className="section-house-rules flex vertical">
             <h1>Quy định chung</h1>
+            <div className="list-house-rules">
+                <HotelHouseRule title={product.house_rules.check_in.title}
+                                description={product.house_rules.check_in.description} icon="fa-right-to-bracket"/>
+                <HotelHouseRule title={product.house_rules.check_out.title}
+                                description={product.house_rules.check_out.description} icon="fa-right-from-bracket"/>
+                <HotelHouseRule title={product.house_rules.cancellation.title}
+                                description={product.house_rules.cancellation.description} icon="fa-calendar-xmark"/>
+                <HotelHouseRule title={product.house_rules.children.title}
+                                description={product.house_rules.children.description} icon="fa-child"/>
+                <HotelHouseRule title={product.house_rules.extra_beds.title}
+                                description={product.house_rules.extra_beds.description} icon="fa-bed"/>
+                <HotelHouseRule title={product.house_rules.pets.title}
+                                description={product.house_rules.pets.description} icon="fa-paw"/>
+                <HotelHouseRule title={product.house_rules.payment.title}
+                                description={product.house_rules.payment.description} icon="fa-credit-card"/>
+                <HotelHouseRule title={product.house_rules.smoking.title}
+                                description={product.house_rules.smoking.description} icon="fa-smoking"/>
+                <HotelHouseRule title={product.house_rules.parties.title}
+                                description={product.house_rules.parties.description} icon="fa-champagne-glasses" noBottomBorder/>
+            </div>
         </section>
         {showLoginModal && <LoginPopup onClose={() => setShowLoginModal(false)}/>}
     </div>);

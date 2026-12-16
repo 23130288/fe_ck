@@ -16,7 +16,7 @@ export default function PaymentQR() {
 
     useEffect(() => {
         if (!paymentData?.booking) {
-            navigate("/ct_orderPage", { replace: true });
+            navigate("/ct_orderPage", {replace: true});
             return;
         }
 
@@ -56,6 +56,26 @@ export default function PaymentQR() {
 
     return (
         <div className="container">
+            <div className="steps">
+                <div className="step completed">
+                    <span className="step_num">✓</span>
+                    <span>Bạn chọn</span>
+                </div>
+
+                <div className="line"></div>
+
+                <div className="step completed">
+                    <span className="step_num">✓</span>
+                    <span>Chi tiết về bạn</span>
+                </div>
+
+                <div className="line"></div>
+
+                <div className="step active">
+                    <span className="step_num">3</span>
+                    <span>Hoàn tất đặt vé</span>
+                </div>
+            </div>
             <div className="qr_payment_container">
                 <button className="qr_back" onClick={() => navigate(-1)}> Quay lại</button>
 

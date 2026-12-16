@@ -1,4 +1,4 @@
-import type { BookingState } from "../../pages/Ct_Order";
+import type {BookingState} from "../../pages/Ct_Order";
 
 type Props = {
     booking: Extract<BookingState, { type: "hotel" }>;
@@ -30,6 +30,14 @@ export default function HotelOrder({booking, formatPrice}: Props) {
             <div className="left_block">
                 <div className="left_block_conten">
                     <h1>Chi tiết đặt phòng của bạn</h1>
+                    <div className="booking-dates">
+                        <p>
+                            <span>Ngày nhận phòng:</span> {booking.bookingDates.checkIn}
+                        </p>
+                        <p>
+                            <span>Ngày trả phòng:</span> {booking.bookingDates.checkOut}
+                        </p>
+                    </div>
                     <div className="all_room">
                         <h2>{totalRooms} phòng đã chọn</h2>
                         {roomList.map((room) => (

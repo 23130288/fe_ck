@@ -31,33 +31,35 @@ export type BookingState =
         };
     }
     | {
-        type: "hotel";
-        product: any;
-        roomList?: {
-            id: number;
-            name: string;
-            image: string;
-            price: number;
-            quantity: number;
-            total: number;
-        }[];
-        totalRooms?: number;
-        totalPrice?: number;
-        checkIn?: string;
-        checkOut?: string;
-        rooms?: number;
-    } | {
-        type: "attraction";
-        product: any;
-        ticket: any;
-        selectedDate: string;
-        selectedTime?: string;
-        passengers: {
-            adults: number;
-            teens: number;
-            kids: number;
-        };
+    type: "hotel";
+    product: any;
+    roomList?: {
+        id: number;
+        name: string;
+        image: string;
+        price: number;
+        quantity: number;
+        total: number;
+    }[];
+    totalRooms?: number;
+    totalPrice?: number;
+    bookingDates: {
+        checkIn: string;
+        checkOut: string;
     };
+    rooms?: number;
+} | {
+    type: "attraction";
+    product: any;
+    ticket: any;
+    selectedDate: string;
+    selectedTime?: string;
+    passengers: {
+        adults: number;
+        teens: number;
+        kids: number;
+    };
+};
 
 export type User = {
     address: string;

@@ -1,0 +1,22 @@
+.facility-group {
+    margin-bottom: 20px;
+}
+
+.facility-group h3 {
+    font-size: var(--font-size-m);
+    margin: 0;
+}
+
+.facility-group i {
+    font-size: var(--font-size-m);
+    color: var(--color-gray);
+}
+
+.facility-group .facility-title {
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.facility-group .list-facilities {
+    font-size: var(--font-size-s);
+}
