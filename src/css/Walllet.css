@@ -1,7 +1,7 @@
 .wallet {
     width: 100%;
     padding: 24px;
-    margin: 40 auto;
+    margin: 40px auto;
     border: 1px solid #e7eaf0;
     border-radius: 12px;
     background-color: #fff;
@@ -89,4 +89,86 @@
     .wallet-info strong {
         font-size: 20px;
     }
+}
+
+.wallet .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.wallet .popup-overlay .popup {
+    position: relative;
+    background: white;
+    width: 600px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: var(--box-shadow);
+}
+
+.wallet .popup h2 {
+    margin: 0 0 10px;
+}
+
+.wallet .popup .deposit-close {
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    border: none;
+    background: none;
+    font-size: var(--font-size-xl);
+    cursor: pointer;
+}
+
+.wallet .popup .deposit-amounts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.wallet .popup .deposit-amounts button {
+    padding: 12px;
+    border: 1px solid lightgrey;
+    background: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.wallet .popup .deposit-amounts button.active {
+    border-color: var(--color-blue);
+    color: var(--color-blue);
+}
+
+.wallet .popup label {
+    margin-bottom: 8px;
+}
+
+.wallet .popup >input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid lightgrey;
+    border-radius: 8px;
+    font-size: var(--font-size-m);
+}
+
+.wallet .popup .confirm-deposit {
+    width: 100%;
+    padding: 14px;
+    margin-top: 24px;
+    border: none;
+    border-radius: 8px;
+    background:var(--color-blue);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.wallet .popup .confirm-deposit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

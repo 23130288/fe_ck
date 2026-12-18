@@ -53,7 +53,7 @@ export default function FilterHotel() {
     return (
         <div className="filter-hotel filter-tour flex vertical">
             <div className="filter-group">
-                <h1>Giá mỗi đêm</h1>
+                <h1>Giá vé tối đa mỗi đêm</h1>
                 <InputRange start={500000} end={20000000} valueUnit="VNĐ" step={50} isPrice
                             value={hotelFilters.minPrice}
                             onChange={(value) => {

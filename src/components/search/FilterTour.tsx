@@ -91,7 +91,7 @@ export default function FilterTour() {
                             }}/>
             </div>
             <div className="filter-group">
-                <h1>Khoảng giá</h1>
+                <h1>Giá vé tối đa</h1>
                 <InputRange start={2000000} end={40000000} valueUnit="VNĐ" step={50} isPrice
                             value={tourFilters.minPrice}
                             onChange={(value) => {

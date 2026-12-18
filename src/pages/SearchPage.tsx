@@ -28,7 +28,7 @@ export function SearchPage() {
     const [selectedCountry, setSelectedCountry] = useState("");
 
     useEffect(() => {
-        setIsSearched(autoSearch || type === "attraction");
+        setIsSearched(autoSearch || type === "attraction" || type === "a-day-tour");
         setSelectedLocation("");
     }, [type, autoSearch, airport]);
 
@@ -153,7 +153,7 @@ export function SearchPage() {
                     {type === "tour" && isSearched && (
                         <ListProducts type="tour" pagination={true} location={selectedLocation} country={selectedCountry}/>)}
                     {type === "flight" && (<ListFlights tripType={tripType} airport={airport}/>)}
-                    {type === "hotel" && (<ListProducts type="hotel" pagination={true}/>)}
+                    {type === "hotel" && (<ListProducts type="hotel" pagination={true} location={selectedLocation}/>)}
                     {type === "attraction" && (<ListProducts type="attraction" pagination={true}/>)}
                     {type === "a-day-tour" && (<ListProducts type="a-day-tour" pagination={true}/>)}
                 </div>
@@ -220,22 +220,28 @@ export function SearchPage() {
                     </section>
                 </div>)}
                 {type === "hotel" && (<div className="section-flight not-searched">
-
                     <div className="hotel-page">
                         <section className="section-trending">
                             <h1>Điểm đến lưu trú nổi bật</h1>
                             <span>Khám phá những thành phố có nhiều lựa chọn khách sạn hấp dẫn</span>
 
                             <div className="list-destinations top-grid grid">
-                                <div className="destination-item">
+                                <div className="destination-item" onClick={() => {
+                                    setSelectedLocation("Thành phố Hồ Chí Minh");
+                                    setSelectedCountry("");
+                                    setIsSearched(true);
+                                }}>
                                     <img
                                         src="https://relievedgroup.com/ho-chi-minh-investigation-visual.png"
                                         alt="Thành phố Hồ Chí Minh"
                                     />
                                     <h2>Thành phố Hồ Chí Minh</h2>
                                 </div>
-
-                                <div className="destination-item">
+                                <div className="destination-item" onClick={() => {
+                                    setSelectedLocation("Hà Nội");
+                                    setSelectedCountry("");
+                                    setIsSearched(true);
+                                }}>
                                     <img
                                         src="https://quocphongthudo.com.vn/upload/2001606/20241007/21222_2043a.jpg"
                                         alt="Hà Nội"
@@ -243,9 +249,12 @@ export function SearchPage() {
                                     <h2>Hà Nội</h2>
                                 </div>
                             </div>
-
                             <div className="list-destinations down-grid grid">
-                                <div className="destination-item">
+                                <div className="destination-item" onClick={() => {
+                                    setSelectedLocation("Vũng Tàu");
+                                    setSelectedCountry("");
+                                    setIsSearched(true);
+                                }}>
                                     <img
                                         src="https://statics.vinpearl.com/vung-tau-07_1685115644.jpg"
                                         alt="Vũng Tàu"
@@ -253,7 +262,11 @@ export function SearchPage() {
                                     <h2>Vũng Tàu</h2>
                                 </div>
 
-                                <div className="destination-item">
+                                <div className="destination-item" onClick={() => {
+                                    setSelectedLocation("Đà Nẵng");
+                                    setSelectedCountry("");
+                                    setIsSearched(true);
+                                }}>
                                     <img
                                         src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b"
                                         alt="Đà Nẵng"
@@ -261,7 +274,11 @@ export function SearchPage() {
                                     <h2>Đà Nẵng</h2>
                                 </div>
 
-                                <div className="destination-item">
+                                <div className="destination-item" onClick={() => {
+                                    setSelectedLocation("Đà Lạt");
+                                    setSelectedCountry("");
+                                    setIsSearched(true);
+                                }}>
                                     <img
                                         src="https://www.vietnamairlines.com/~/media/SEO-images/2025%20SEO/Traffic%20TV/ho-xuan-huong-da-lat/thumb-ho-xuan-huong.jpg"
                                         alt="Đà Lạt"
@@ -270,11 +287,9 @@ export function SearchPage() {
                                 </div>
                             </div>
                         </section>
-
                         <section className="section-beaches">
                             <h1>Khám phá khách sạn theo phong cách</h1>
                             <span>Tìm kiếm không gian lưu trú phù hợp với kỳ nghỉ của bạn</span>
-
                             <div className="list-beaches grid">
                                 {hotelTypes.map((hotel) => (
                                     <div className="beach-item" key={hotel.id}>
@@ -290,12 +305,6 @@ export function SearchPage() {
                         </section>
                     </div>
                 </div>)}
-                {type === "attraction" && (<>
-
-                </>)}
-                {type === "a-day-tour" && (<>
-
-                </>)}
             </div>)}
         </div>
     </>);
