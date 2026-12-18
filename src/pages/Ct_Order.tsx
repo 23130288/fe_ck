@@ -226,11 +226,13 @@ export default function Ct_OrderPage() {
 
         const formData = new FormData(e.currentTarget);
 
-        const paymentData = {
+        const order = {
+            code: "ORD" + Date.now(),
+            date: new Date().toLocaleString("vi-VN"),
+            status: "Chờ xác nhận",
+            type: booking.type,
             booking,
-            user,
-            total,
-            walletBalance,
+            price: total,
             customer: {
                 lastName: formData.get("lastName"),
                 firstName: formData.get("firstName"),
@@ -240,6 +242,14 @@ export default function Ct_OrderPage() {
                 nationality: formData.get("nationality"),
                 specialRequest: formData.get("specialRequest")
             }
+        };
+        const paymentData = {
+            order,
+            booking,
+            user,
+            total,
+            walletBalance,
+            customer: order.customer
         };
 
         if (paymentMethod === "direct") {
