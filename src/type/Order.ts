@@ -6,7 +6,7 @@ export default interface Order {
     description: string;
     price: number;
     date: string;
-    status: "processing" | "cancelled";
+    status: "processing" | "cancelled" | "completed";
 }
 
 export interface OrderState {

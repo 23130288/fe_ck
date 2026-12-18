@@ -100,7 +100,7 @@ const orderLoader = async () => {
         const query = await getDocs(collection(db, "orders"));
         const orders: Order[] = [];
         for (const document of query.docs) {
-            const order = {...document.data(), id: Number(document.id),} as Order;
+            const order = document.data() as Order;
             orders.push(order);
         }
         store.dispatch(loadOrders(orders));

@@ -1,37 +1,29 @@
 import "../css/PaymentSuccess.css";
 import {useLocation, useNavigate} from "react-router";
 
-import type {BookingState, User} from "./Ct_Order";
 import {Link} from "react-router-dom";
-
-type CustomerInfo = {
-    lastName: string;
-    firstName: string;
-    email: string;
-    phone: string;
-    address: string;
-    nationality: string;
-    specialRequest: string;
-};
-
-type PaymentSuccessState = {
-    booking: BookingState;
-    user: User;
-    total: number;
-    customer: CustomerInfo;
-};
 
 export default function PaymentSuccess() {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const data = location.state as PaymentSuccessState | null;
+    const data = location.state as any;
+    const order = data?.order;
 
-    if (!data) {
+    const bookingData = order?.booking ?? data?.booking;
+
+    const booking = bookingData
+        ? {...bookingData, type: order?.type ?? data?.booking?.type ?? bookingData.type}
+        : null;
+
+    const total = Number(order?.price ?? data?.total ?? 0);
+    const customer = order?.customer ?? data?.customer;
+
+    if (!booking) {
         return (
             <div className="payment-success">
                 <div className="container">
-                    <h2>Không tìm thấy thông tin đơn hàng.</h2>
+                    <h2>Không tìm thấy thông tin chi tiết đơn hàng.</h2>
                     <button onClick={() => navigate("/")}>
                         Về trang chủ
                     </button>
@@ -39,7 +31,6 @@ export default function PaymentSuccess() {
             </div>
         );
     }
-    const {booking, total, customer} = data;
     const formatPrice = (value: number) =>
         (Number(value) || 0).toLocaleString("vi-VN") + " ₫";
 
@@ -233,30 +224,33 @@ export default function PaymentSuccess() {
                 </h2>
 
                 <div className="customer-info">
-                    <p className="customer-name">{customer.lastName} {customer.firstName}</p>
-                    <p>Email: {customer.email}</p>
-                    <p>Số điện thoại: {customer.phone}</p>
-                    <p>Địa chỉ: {customer.address}</p>
-                    <p>Quốc tịch: {customer.nationality || "Không có thông tin"}</p>
-
-                    {customer.specialRequest && (<p>Yêu cầu đặc biệt: {customer.specialRequest}</p>)}
+                    <p className="customer-name">{customer ? `${customer.lastName || ""} ${customer.firstName || ""}` : "Chưa có thông tin khách hàng"}</p>
+                    {customer && (
+                    <>
+                        <p>Email: {customer.email || "Chưa có thông tin"}</p>
+                        <p>Số điện thoại: {customer.phone || "Chưa có thông tin"}</p>
+                        <p>Địa chỉ: {customer.address || "Chưa có thông tin"}</p>
+                        <p>Quốc tịch: {customer.nationality || "Không có thông tin"}</p>
+                        {customer.specialRequest && (<p>Yêu cầu đặc biệt: {customer.specialRequest}</p>)}
+                    </>
+                )}
                 </div>
 
                 <div className="order-info">
                     <h3>Thông tin đơn hàng</h3>
                     <p>
                         <span>Mã đơn hàng</span>
-                        <span className="order-code">Chưa có mã đơn hàng</span>
+                        <span className="order-code">{order?.code || "Chưa có mã đơn hàng"}</span>
                     </p>
 
                     <p>
                         <span>Ngày đặt</span>
-                        <span>{new Date().toLocaleDateString("vi-VN")}</span>
+                        <span>{order?.date || "Không có thông tin"}</span>
                     </p>
 
                     <p>
                         <span>Trạng thái</span>
-                        <span className="order-status">Chờ xác nhận</span>
+                        <span className="order-status">{order?.status || "Chờ xác nhận"}</span>
                     </p>
 
                     <div className="order-total">
@@ -280,7 +274,7 @@ export default function PaymentSuccess() {
 
                         <div className="container-status">
                             <label className="title">
-                                Trạng thái đơn hàng: Chờ xác nhận
+                                Trạng thái đơn hàng: {order?.status || "Chờ xác nhận"}
                             </label>
                         </div>
                     </div>
