@@ -513,6 +513,116 @@
     color: #555;
 }
 
+.support-page {
+    min-width: 0;
+}
+
+.support-page .sub_header {
+    margin-left: 0;
+}
+
+.support-page .sub_menu_item {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 75px;
+}
+
+.support-page_heading {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.support-create-button {
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--color-blue);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.support-create-button:hover {
+    background: var(--color-blue-dark);
+}
+
+.support-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 15px 24px;
+}
+
+.support-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    color: var(--color-dark);
+    transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.support-card:hover {
+    border-color: var(--color-blue);
+    background: var(--color-grayish);
+}
+
+.support-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.support-card__header h3 {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.support-card__status {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.support-card__status--processing {
+    background: #fff4d6;
+    color: #a66a00;
+}
+
+.support-card__status--done {
+    background: #e9f8ef;
+    color: #16834a;
+}
+
+.support-card__details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.support-card__order {
+    color: var(--color-blue);
+    font-weight: 600;
+}
+
+.support-empty {
+    margin: 0;
+    padding: 20px 5px;
+    color: #555;
+}
+
 .cancel-popup-overlay {
     position: fixed;
     inset: 0;
