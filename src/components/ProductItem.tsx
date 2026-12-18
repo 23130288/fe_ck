@@ -33,7 +33,7 @@ export default function ProductItem({product, type}: ProductItemProps) {
             </div>
             <div className="item-deal-box">
                 {product.duration && (<span className="duration">{product.duration}</span>)}
-                <span className="price">{product.price.toLocaleString("vi-VN")} đ</span>
+                <span className="price">{product.price.toLocaleString("vi-VN")} VNĐ</span>
             </div>
         </div>
     </>);

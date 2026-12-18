@@ -34,7 +34,7 @@ export default function ListProducts({
             case "attraction":
                 return state.products.attractions;
             case "a-day-tour":
-                return state.products.aDayTours;
+                return state.products.tours.filter((tour) => tour.duration === "1 ngày");
             default:
                 return [];
         }
@@ -42,7 +42,7 @@ export default function ListProducts({
     if (type === "tour" && tourType) {
         products = tours.filter(product => product.tour_type === tourType);
     }
-    if (type === "tour" && location) {
+    if ((type === "tour" || type === "hotel") && location) {
         products = tours.filter((product: any) => product.place.toLowerCase().includes(location.toLowerCase()));
     }
     if (type === "tour" && country) {
