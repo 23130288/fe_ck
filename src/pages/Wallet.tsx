@@ -12,12 +12,12 @@ export default function Wallet() {
     return (<>
         <div className="wallet container">
             <div className="wallet-header flex horizontal">
-                <div className="wallet-info">
+                <div className="wallet-info flex vertical">
                     <h2>Số dư Ví</h2>
                     <strong>{displayAmount.toLocaleString("vi-VN")} VNĐ</strong>
                     <button className="add-money-button" onClick={() => setShowPopup(true)}>Nạp tiền</button>
                 </div>
-                <div className="wallet-info">
+                <div className="wallet-info flex vertical">
                     <h2>Số Voucher</h2>
                     <strong>6</strong>
                 </div>
