@@ -75,8 +75,21 @@ export function Order() {
                 {filteredOrders.length > 0 ? filteredOrders.map(item => (
                     <article className="order-card" data-nid={item.id} key={item.id}
                              onClick={() => navigate("/payment-success", {
-                                 state: {order: item}
-                             })}                             style={{cursor: "pointer"}}>
+                                 state: {
+                                     order: {
+                                         ...item,
+                                         customer: {
+                                             lastName: "Nguyễn",
+                                             firstName: "Văn A",
+                                             email: "example@gmail.com",
+                                             phone: "0123456789",
+                                             address: "TP. Hồ Chí Minh",
+                                             nationality: "Việt Nam",
+                                             specialRequest: ""
+                                         }
+                                     }
+                                 }
+                             })} style={{cursor: "pointer"}}>
                         <div className="order-card__header">
                             <h3>{item.name}</h3>
                             <span className={`order-card__status order-card__status--${item.status}`}>

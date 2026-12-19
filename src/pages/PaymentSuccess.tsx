@@ -38,13 +38,14 @@ export default function PaymentSuccess() {
         switch (booking.type) {
             case "flight": {
                 const flight = booking.flight;
+                const image = flight.airline_logo || order?.picture;
                 const fare = booking.selectedFare;
                 const quantity = 1;
 
                 return (
                     <div className="product-item">
                         <div className="product-item-title">
-                            <img src={flight.airline_logo} className="img_Show" alt={flight.airline}/>
+                            <img src={image} className="img_Show" alt={flight.airline}/>
                             <div className="product-item-info">
                                 <label>{flight.airline}</label>
                                 <p>{flight.flight_number}</p>
@@ -73,7 +74,7 @@ export default function PaymentSuccess() {
 
             case "tour": {
                 const product = booking.product;
-                const image = product.image || product.images?.[0];
+                const image = product.image || product.images?.[0] || product.picture || order?.picture;
                 const price = Number(product.price) || 0;
 
                 const passengers = booking.passengers || {
@@ -118,21 +119,29 @@ export default function PaymentSuccess() {
             case "hotel": {
                 const product = booking.product;
                 const roomList = booking.roomList || [];
+                const image = product.image || product.images?.[0] || product.picture || order?.picture;
 
                 return (
                     <>
-                        {roomList.map(room => (
-                            <div className="product-item" key={room.id}>
+                        {roomList.map((room: {
+                            id: string | number;
+                            name: string;
+                            image?: string;
+                            price: number;
+                            quantity: number;
+                            total: number;
+                        }) => (<div className="product-item" key={room.id}>
                                 <div className="product-item-title">
-                                    <img src={room.image || product.image || product.images?.[0]} className="img_Show"
-                                         alt={room.name}/>
+                                    <img src={room.image || image} className="img_Show" alt={room.name}/>
 
                                     <div className="product-item-info">
                                         <label>{product.name}</label>
                                         <p>{room.name}</p>
                                         <p>{product.place}, {product.city}, {product.country}</p>
-                                        <p>Nhận phòng: {booking.bookingDates.checkIn || "Chưa có thông tin"}</p>
-                                        <p>Trả phòng: {booking.bookingDates.checkOut || "Chưa có thông tin"}</p>
+                                        <p>Nhận
+                                            phòng: {booking.checkIn || booking.bookingDates?.checkIn || "Chưa có thông tin"}</p>
+                                        <p>Trả
+                                            phòng: {booking.checkOut || booking.bookingDates?.checkOut || "Chưa có thông tin"}</p>
                                     </div>
                                 </div>
 
@@ -155,6 +164,8 @@ export default function PaymentSuccess() {
 
             case "attraction": {
                 const product = booking.product;
+                const image = product.image || product.images?.[0] || product.picture || order?.picture;
+
                 const ticket = booking.ticket;
                 const passengers = booking.passengers;
 
@@ -164,7 +175,7 @@ export default function PaymentSuccess() {
                 return (
                     <div className="product-item">
                         <div className="product-item-title">
-                            <img src={product.image || product.images?.[0]} className="img_Show" alt={product.name}/>
+                            <img src={image} className="img_Show" alt={product.name}/>
                             <div className="product-item-info">
                                 <label>{product.name}</label>
                                 <p>{product.place}</p>
@@ -226,14 +237,14 @@ export default function PaymentSuccess() {
                 <div className="customer-info">
                     <p className="customer-name">{customer ? `${customer.lastName || ""} ${customer.firstName || ""}` : "Chưa có thông tin khách hàng"}</p>
                     {customer && (
-                    <>
-                        <p>Email: {customer.email || "Chưa có thông tin"}</p>
-                        <p>Số điện thoại: {customer.phone || "Chưa có thông tin"}</p>
-                        <p>Địa chỉ: {customer.address || "Chưa có thông tin"}</p>
-                        <p>Quốc tịch: {customer.nationality || "Không có thông tin"}</p>
-                        {customer.specialRequest && (<p>Yêu cầu đặc biệt: {customer.specialRequest}</p>)}
-                    </>
-                )}
+                        <>
+                            <p>Email: {customer.email || "Chưa có thông tin"}</p>
+                            <p>Số điện thoại: {customer.phone || "Chưa có thông tin"}</p>
+                            <p>Địa chỉ: {customer.address || "Chưa có thông tin"}</p>
+                            <p>Quốc tịch: {customer.nationality || "Không có thông tin"}</p>
+                            {customer.specialRequest && (<p>Yêu cầu đặc biệt: {customer.specialRequest}</p>)}
+                        </>
+                    )}
                 </div>
 
                 <div className="order-info">
