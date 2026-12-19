@@ -39,6 +39,7 @@
 
 .payment-success .customer-info p {
     margin: 5px 0;
+    text-align: left;
 }
 
 .payment-success .order-info {
