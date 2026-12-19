@@ -16,6 +16,7 @@
     align-items: center;
     gap: 10px;
 }
+
 .wallet-info:hover {
     transform: scale(1.005);
     cursor: pointer;
@@ -28,6 +29,7 @@
     padding: 20px;
     min-width: 200px;
     max-width: 300px;
+    height: 100px;
 }
 
 .wallet-info h2 {
@@ -36,6 +38,7 @@
     font-size: 20px;
     font-weight: 700;
 }
+
 .wallet-info p {
     margin: 0 0 16px;
     color: #6b7280;
@@ -147,7 +150,7 @@
     margin-bottom: 8px;
 }
 
-.wallet .popup >input {
+.wallet .popup > input {
     width: 100%;
     box-sizing: border-box;
     padding: 12px;
@@ -162,7 +165,7 @@
     margin-top: 24px;
     border: none;
     border-radius: 8px;
-    background:var(--color-blue);
+    background: var(--color-blue);
     color: white;
     font-weight: bold;
     cursor: pointer;
@@ -171,4 +174,17 @@
 .wallet .popup .confirm-deposit:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+.add-money-button {
+    margin-top: 10px;
+    padding: 5px 15px;
+    border: none;
+    background: var(--color-blue);
+    color: white;
+    border-radius: 4px;
+}
+
+.add-money-button:hover {
+    background: var(--color-blue-dark);
 }
